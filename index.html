@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drum Kids - Lesson 9: Broken Groove</title>
+    <title>Drum Kids - Lição 9: Groove Quebrado (Broken Groove)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fontes -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* VISUAL KIDS & NEON STYLE */
+        /* ESTILO VISUAL KIDS & NEON (ECRÃ) */
         body {
             font-family: 'Nunito', sans-serif;
             background-color: #0f172a;
@@ -22,117 +22,250 @@
         h1, h2, h3, .fun-font { font-family: 'Fredoka', cursive; }
         .gpu-accelerated { transform: translateZ(0); will-change: transform; }
         
-        /* Language Buttons - Com Imagens Reais */
-        .lang-active { opacity: 1; transform: scale(1.15); border-color: #d946ef; background-color: rgba(217, 70, 239, 0.4); box-shadow: 0 0 15px rgba(217, 70, 239, 0.6); }
+        /* Botões de Idioma - Com Imagens Reais */
+        .lang-active { opacity: 1; transform: scale(1.15); border-color: #d946ef; background-color: rgba(217, 70, 239, 0.35); box-shadow: 0 0 15px rgba(217, 70, 239, 0.6); }
         .lang-idle { opacity: 0.4; border-color: transparent; background-color: rgba(30, 41, 59, 0.5); }
         .lang-idle:hover { opacity: 0.8; transform: scale(1.05); border-color: #475569; }
 
-        /* Neon Colors for Instruments */
-        .neon-box-yellow { box-shadow: 0 0 10px rgba(250, 204, 21, 0.3), inset 0 0 5px rgba(250, 204, 21, 0.1); border-color: #facc15 !important; }
-        .neon-box-blue { box-shadow: 0 0 10px rgba(99, 102, 241, 0.3), inset 0 0 5px rgba(99, 102, 241, 0.1); border-color: #6366f1 !important; }
-        .neon-box-red { box-shadow: 0 0 10px rgba(239, 68, 68, 0.3), inset 0 0 5px rgba(239, 68, 68, 0.1); border-color: #ef4444 !important; }
+        /* Cores Néon dos Instrumentos */
+        .neon-box-yellow { box-shadow: 0 0 10px rgba(250, 204, 21, 0.35), inset 0 0 5px rgba(250, 204, 21, 0.15); border-color: #facc15 !important; }
+        .neon-box-blue { box-shadow: 0 0 12px rgba(99, 102, 241, 0.45), inset 0 0 6px rgba(99, 102, 241, 0.2); border-color: #6366f1 !important; }
+        .neon-box-red { box-shadow: 0 0 12px rgba(239, 68, 68, 0.4), inset 0 0 5px rgba(239, 68, 68, 0.15); border-color: #ef4444 !important; }
+        .neon-box-fuchsia { box-shadow: 0 0 16px rgba(217, 70, 239, 0.6), inset 0 0 8px rgba(217, 70, 239, 0.25); border-color: #d946ef !important; }
 
-        .beat-active { transform: scale(1.15) translateZ(0); filter: brightness(1.5); z-index: 20; transition: transform 0.05s ease-out; }
-        .grid-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); transform: translateZ(0); }
-        .grid-btn:active { transform: scale(0.95); }
+        .beat-active { transform: scale(1.18) translateZ(0); filter: brightness(1.6); z-index: 20; transition: transform 0.04s ease-out; }
+        .grid-btn { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); transform: translateZ(0); }
+        .grid-btn:active { transform: scale(0.92); }
 
-        /* Luzes Indicadoras */
-        .metronome-active { background-color: #eab308; box-shadow: 0 0 15px #eab308; transform: scale(1.1); }
-        .indicator-idle { background-color: #1e293b; opacity: 0.5; transform: scale(1); }
+        /* Destaque da Coluna Atual no Modo Passo a Passo */
+        .step-column-highlight {
+            outline: 3px solid #d946ef !important;
+            box-shadow: 0 0 18px rgba(217, 70, 239, 0.75) !important;
+            z-index: 15;
+        }
+
+        /* Luzes do Metrónomo */
+        .metronome-active { background-color: #d946ef; box-shadow: 0 0 18px #d946ef; transform: scale(1.18); border-color: #fae8ff !important; }
+        .indicator-idle { background-color: #1e293b; opacity: 0.45; transform: scale(1); }
+
+        /* Badges Didáticos */
+        .badge-r { background-color: #eab308; color: #422006; }
+        .badge-l { background-color: #6366f1; color: #ffffff; }
+        .badge-kick { background-color: #ef4444; color: #ffffff; }
+        .badge-broken { background-color: #d946ef; color: #ffffff; box-shadow: 0 0 8px rgba(217, 70, 239, 0.85); }
 
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* ========================================================================= */
+        /* MODO DE IMPRESSÃO ECO A4 (FUNDO 100% BRANCO, LETRAS PRETAS, ZERO TINTA PRETA) */
+        /* ========================================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            /* Remove todos os fundos escuros, gradientes e sombras */
+            *, *::before, *::after {
+                background-color: transparent !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            /* Textos 100% pretos e legíveis */
+            h1, h2, h3, h4, p, span, li, strong, em, div {
+                color: #000000 !important;
+                -webkit-text-fill-color: #000000 !important;
+            }
+            /* Caixas e Secções com borda fina preta/cinza sob fundo branco */
+            .print-box, .bg-slate-800, .bg-slate-900, .bg-slate-900\/90, .bg-slate-800\/80 {
+                background: #ffffff !important;
+                border: 1.5px solid #000000 !important;
+                border-radius: 12px !important;
+            }
+            /* Grelha do Sequenciador no Papel Branco */
+            .grid-btn {
+                background: #ffffff !important;
+                border: 1.5px dashed #94a3b8 !important;
+                border-radius: 8px !important;
+            }
+            .neon-box-yellow, .neon-box-blue, .neon-box-red, .neon-box-fuchsia {
+                background: #f8fafc !important;
+                border: 2.5px solid #000000 !important;
+            }
+            /* Etiquetas no papel */
+            .badge-r, .badge-l, .badge-kick, .badge-broken {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000 !important;
+            }
+            /* Círculo de casa vazia visível no papel branco */
+            #row-hihatC svg circle[stroke="#fff"],
+            #row-snare svg circle[stroke="#fff"],
+            #row-kick svg circle[stroke="#fff"] {
+                stroke: #94a3b8 !important;
+            }
+            /* Infográfico SVG com Fundo Branco e Linhas Escuras na Impressão */
+            #svg-info-container {
+                background: #ffffff !important;
+                border: 1.5px solid #000000 !important;
+            }
+            .print-svg-bg, .print-svg-card {
+                fill: #ffffff !important;
+                stroke: #000000 !important;
+            }
+            .print-svg-SoftBox {
+                fill: #f8fafc !important;
+                stroke: #334155 !important;
+            }
+            #svg-info-container text {
+                fill: #000000 !important;
+            }
+            .print-break {
+                page-break-inside: avoid;
+                margin-bottom: 14px !important;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-4 md:p-8" onload="initPage()">
+<body class="min-h-screen flex flex-col items-center p-2 sm:p-4 md:p-8" onload="initPage()">
 
-    <!-- TOP BAR: RETURN TO MENU & LANGUAGES -->
-    <div class="w-full max-w-6xl flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mb-6">
+    <!-- CABEÇALHO EXCLUSIVO DE IMPRESSÃO A4 (Só aparece na folha impressa / PDF) -->
+    <div class="hidden print-only w-full max-w-5xl border-b-2 border-black pb-2 mb-4">
+        <div class="flex justify-between items-center text-xs font-bold">
+            <span>🥁 DRUM KIDS - FOLHA DE ESTUDO A4 (LIÇÃO 9: GROOVE QUEBRADO / BROKEN GROOVE)</span>
+            <span>ALUNO(A): ___________________________________ DATA: ___/___/2026</span>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR: MENU, IMPRIMIR & IDIOMAS -->
+    <div class="w-full max-w-6xl flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mb-6 no-print">
         
-        <!-- BACK TO MENU BUTTON (TOP) -->
-        <a href="https://espaco-liberdade.github.io/drumkids" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-slate-600 px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-3 fun-font text-xl shadow-lg">
-            <span>👈</span> <span id="t-backBtn">BACK TO MENU</span>
-        </a>
+        <div class="flex gap-2">
+            <a href="https://espaco-liberdade.github.io/drumkids" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-slate-600 px-4 md:px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 fun-font text-lg md:text-xl shadow-lg">
+                <span>👈</span> <span id="t-backBtn">SUMÁRIO</span>
+            </a>
+            
+            <button onclick="window.print()" class="bg-fuchsia-500 hover:bg-fuchsia-400 text-slate-950 border-2 border-fuchsia-200 px-4 py-3 rounded-2xl font-extrabold transition-all flex items-center gap-2 fun-font text-lg shadow-lg" title="Imprimir em Fundo Branco A4">
+                <span>🖨️</span> <span id="t-printBtn">IMPRIMIR (A4)</span>
+            </button>
+        </div>
 
-        <!-- LANGUAGES (Ordem Alfabética com FlagCDN) -->
+        <!-- Bandeiras de Idioma (Inicia em Português Ativo) -->
         <div class="flex justify-end gap-2">
-            <button onclick="setLanguage('de')" id="lang-de" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('de')" id="lang-de" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Deutsch">
                 <img src="https://flagcdn.com/w40/de.png" alt="Deutsch" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('en')" id="lang-en" class="lang-active border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="English">
                 <img src="https://flagcdn.com/w40/us.png" alt="English" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('es')" id="lang-es" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('es')" id="lang-es" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Español">
                 <img src="https://flagcdn.com/w40/es.png" alt="Español" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('it')" id="lang-it" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('it')" id="lang-it" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Italiano">
                 <img src="https://flagcdn.com/w40/it.png" alt="Italiano" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('pt')" id="lang-pt" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('pt')" id="lang-pt" class="lang-active border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Português">
                 <img src="https://flagcdn.com/w40/br.png" alt="Português" class="w-6 h-auto rounded-sm">
             </button>
         </div>
     </div>
 
-    <!-- HEADER -->
-    <header class="text-center w-full max-w-4xl mb-8">
-        <h1 id="t-title" class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-purple-500 to-indigo-500 fun-font mb-3 drop-shadow-lg">
-            Lesson 9: Broken Groove
+    <!-- CABEÇALHO -->
+    <header class="text-center w-full max-w-4xl mb-6">
+        <h1 id="t-title" class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-purple-400 to-cyan-400 fun-font mb-2 drop-shadow-lg">
+            Lição 9: Groove Quebrado
         </h1>
-        <p id="t-subtitle" class="text-slate-400 font-bold uppercase tracking-widest text-sm md:text-base flex items-center justify-center gap-2">
-            <span>🧩</span> The kick surprises on the 'and' of 3!
+        <p id="t-subtitle" class="text-slate-300 font-bold uppercase tracking-widest text-sm md:text-base flex items-center justify-center gap-2">
+            <span>🧩</span> O Bumbo foge do 3 e surpreende na letra 'e' do 3!
         </p>
     </header>
 
-    <!-- Painel Superior: Luzes e BPM -->
-    <div class="w-full max-w-4xl flex flex-col md:flex-row gap-4 justify-between items-stretch mb-6">
+    <!-- PAINEL SUPERIOR: LUZES E BPM (NO PRINT) -->
+    <div class="w-full max-w-5xl flex flex-col lg:flex-row gap-4 justify-between items-stretch mb-6 no-print">
         
-        <!-- Indicador de Pulso (Visual) -->
-        <div class="bg-slate-900/80 border border-slate-700 p-3 md:p-4 rounded-2xl flex-1 flex justify-center items-center gap-4 md:gap-6 shadow-inner">
-            <div class="text-right">
-                <span id="t-tempo" class="text-[10px] md:text-xs font-bold text-slate-400 uppercase block">Tempo</span>
-                <span id="beat-counter" class="text-2xl md:text-3xl font-bold fun-font text-white">1</span>
+        <!-- Indicador de Pulso + Monitor da Armadilha do 3 (tss ➔ BUM ➔ TÁ!) -->
+        <div class="bg-slate-900/90 border-2 border-slate-700 p-3 md:p-4 rounded-2xl flex-1 flex flex-col justify-between gap-3 shadow-inner">
+            <div class="flex justify-around items-center">
+                <div class="text-left">
+                    <span id="t-tempo" class="text-[10px] md:text-xs font-bold text-slate-400 uppercase block">Tempo</span>
+                    <span id="beat-counter" class="text-2xl md:text-3xl font-bold fun-font text-fuchsia-400">1</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div id="light-1" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">1</div>
+                    <div id="light-2" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">2</div>
+                    <div id="light-3" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">3</div>
+                    <div id="light-4" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">4</div>
+                </div>
             </div>
-            <div id="light-1" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-2" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-3" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-4" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
+
+            <!-- Monitor Interativo: Armadilha do 3 vs Surpresa no 3e! -->
+            <div class="bg-slate-800/90 rounded-xl p-2 border border-slate-700 flex items-center justify-between px-3">
+                <div class="flex items-center gap-1.5">
+                    <span id="broken-tag-trap" class="px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all">🪤 3 VAZIO!</span>
+                    <span id="broken-tag-hit" class="px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all">🧩 SURPRESA (3e!)</span>
+                </div>
+                <div id="broken-status-display" class="fun-font font-bold text-xs md:text-sm text-fuchsia-300 tracking-wider">
+                    🧩 BROKEN GROOVE
+                </div>
+            </div>
         </div>
 
-        <!-- Controles Principais -->
-        <div class="bg-slate-800/90 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-xl flex-2 border border-slate-700 flex flex-wrap gap-3 md:gap-4 justify-center items-center relative">
+        <!-- Controlos Principais -->
+        <div class="bg-slate-800/90 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-xl flex-[2] border-2 border-slate-700 flex flex-wrap gap-3 justify-center items-center relative">
             
             <div id="t-iphone" class="absolute -top-3 right-4 bg-red-600 text-white text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">
                 📱 Som iOS: Desative o Silencioso
             </div>
 
-            <button id="playBtn" class="bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:from-fuchsia-400 hover:to-purple-500 text-white px-5 py-2 md:px-6 md:py-3 rounded-xl font-bold shadow-lg transform active:scale-95 transition flex items-center gap-2 fun-font text-lg md:text-xl min-w-[120px] justify-center">
-                <span id="playIcon">▶</span> <span id="t-play">TOCAR</span>
-            </button>
+            <div class="flex gap-2">
+                <button id="playBtn" class="bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:from-fuchsia-400 hover:to-purple-500 text-white px-5 py-2 md:px-6 md:py-3 rounded-xl font-black shadow-lg transform active:scale-95 transition flex items-center gap-2 fun-font text-lg md:text-xl min-w-[115px] justify-center">
+                    <span id="playIcon">▶</span> <span id="t-play">TOCAR</span>
+                </button>
 
-            <!-- Controle de BPM -->
-            <div class="flex flex-col items-center bg-slate-900/50 px-3 py-2 rounded-xl border border-slate-700 flex-1 min-w-[200px]">
-                <div class="flex items-center gap-2 w-full justify-between mb-1 md:mb-2">
+                <!-- Botão Passo a Passo (Treinador Lento) -->
+                <button id="stepBtn" onclick="stepForward()" class="bg-slate-700 hover:bg-fuchsia-900/60 text-fuchsia-300 border-2 border-fuchsia-500/50 px-3 py-2 md:px-4 md:py-3 rounded-xl font-bold shadow-lg transform active:scale-95 transition flex flex-col items-center justify-center" title="Treinador Passo a Passo">
+                    <span class="text-base md:text-lg leading-none">👣</span>
+                    <span id="t-stepBtn" class="text-[9px] md:text-[10px] uppercase tracking-wider mt-0.5">Passo</span>
+                </button>
+            </div>
+
+            <!-- Controlo de BPM com 3 Músicas Famosas -->
+            <div class="flex flex-col items-center bg-slate-900/50 px-3 py-2 rounded-xl border border-slate-700 flex-1 min-w-[190px]">
+                <div class="flex items-center gap-2 w-full justify-between mb-1">
                     <label id="t-speed" class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-bold">Velocidade (BPM)</label>
-                    <span id="bpmDisplay" class="font-mono text-lg md:text-xl font-bold text-fuchsia-400 bg-slate-800 px-2 rounded">70</span>
+                    <span id="bpmDisplay" class="font-mono text-lg md:text-xl font-bold text-fuchsia-400 bg-slate-800 px-2 rounded">92</span>
                 </div>
                 
                 <div class="flex items-center gap-2 mb-2 w-full">
                     <span class="text-xs">🐢</span>
-                    <input type="range" id="bpm" min="40" max="180" value="70" class="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-fuchsia-500">
+                    <input type="range" id="bpm" min="50" max="150" value="92" class="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-fuchsia-500">
                     <span class="text-xs">🐇</span>
                 </div>
 
                 <div class="flex gap-1 md:gap-2 w-full justify-between">
-                    <button onclick="setBPM(60)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">60 <span id="t-slow">Lento</span></button>
-                    <button onclick="setBPM(70)" class="text-[10px] md:text-xs bg-fuchsia-900/50 hover:bg-fuchsia-800/80 border border-fuchsia-700/50 px-2 py-1 rounded text-fuchsia-300 transition flex-1 text-center font-bold">70 <span id="t-med">Médio</span></button>
-                    <button onclick="setBPM(100)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">100 <span id="t-fast">Rápido</span></button>
+                    <button onclick="setBPM(75)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">75 <span id="t-slow">Soul / Treino</span></button>
+                    <button onclick="setBPM(92)" class="text-[10px] md:text-xs bg-fuchsia-900/50 hover:bg-fuchsia-800/80 border border-fuchsia-700/50 px-2 py-1 rounded text-fuchsia-300 transition flex-1 text-center font-bold">92 <span id="t-med">Chili Peppers</span></button>
+                    <button onclick="setBPM(112)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">112 <span id="t-fast">Crazy / Pop</span></button>
                 </div>
             </div>
 
-            <!-- Botão Metrônomo Sonoro -->
+            <!-- Botão Metrónomo -->
             <button id="metronomeBtn" onclick="toggleMetronome()" class="bg-slate-700 border-2 border-slate-600 hover:bg-slate-600 text-white px-3 py-2 md:px-4 rounded-xl font-bold shadow transition flex flex-col items-center justify-center h-full">
                 <span class="text-base md:text-lg">⏱️</span> 
                 <span id="t-click" class="text-[8px] md:text-[10px] uppercase">Click</span>
@@ -141,158 +274,311 @@
         </div>
     </div>
 
-    <!-- SEQUENCIADOR (GRID) 3 LINHAS -->
-    <div class="bg-slate-800 p-2 md:p-6 rounded-2xl md:rounded-[3rem] shadow-2xl border-4 border-slate-700 w-full max-w-4xl relative mb-8">
+    <!-- BARRA DE EXPLICAÇÃO EM TEMPO REAL DO TREINADOR PASSO-A-PASSO -->
+    <div id="coach-banner" class="w-full max-w-5xl bg-gradient-to-r from-fuchsia-950 via-slate-900 to-indigo-950 border-2 border-fuchsia-500/40 rounded-2xl p-3 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg no-print">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl md:text-3xl">🤖</span>
+            <div>
+                <span id="t-coachTitle" class="text-[10px] uppercase tracking-widest text-fuchsia-300 font-black block">Treinador Interativo de Groove Quebrado:</span>
+                <p id="coach-message" class="text-xs md:text-sm text-white font-bold">Clica em "👣 Passo" para veres como o número 3 fica vazio nos pés e o Bumbo entra de surpresa no 'e' do 3!</p>
+            </div>
+        </div>
+        <div class="flex gap-2 flex-shrink-0">
+            <span class="badge-kick px-2 py-1 rounded-md text-[10px] md:text-xs font-black" id="t-legendMain">1! = No Tempo 1</span>
+            <span class="badge-broken px-2 py-1 rounded-md text-[10px] md:text-xs font-black" id="t-legendBroken">3e! = Surpresa no 'e' do 3</span>
+        </div>
+    </div>
+
+    <!-- SEQUENCIADOR DE 8 PASSOS (1 e 2 e 3 e 4 e) -->
+    <div class="bg-slate-800 p-3 sm:p-5 md:p-6 rounded-2xl md:rounded-[2.5rem] shadow-2xl border-4 border-slate-700 w-full max-w-5xl relative mb-8 print-break print-box">
         <div class="w-full">
             
-            <div class="flex justify-between items-end mb-4 ml-[70px] md:ml-[140px] pr-1 md:pr-2">
-                <span id="t-markers" class="text-[9px] md:text-xs text-slate-500 font-bold">MARCADORES DE TEMPO:</span>
+            <!-- Seletor Pedagógico de Nível (Etapa 1 vs Etapa 2) -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 ml-0 md:ml-[115px] pr-1 no-print">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="loadStage1()" id="btn-stage1" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1">
+                        <span>1️⃣</span> <span id="t-stage1Btn">Etapa 1: Esqueleto Quebrado (Só Bumbo e Caixa)</span>
+                    </button>
+                    <button onclick="loadLesson9()" id="btn-stage2" class="bg-fuchsia-900/60 text-fuchsia-200 border-2 border-fuchsia-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md">
+                        <span>2️⃣</span> <span id="t-stage2Btn">Etapa 2: Groove Quebrado Completo (Com Chimbal!)</span>
+                    </button>
+                </div>
+
                 <div class="flex gap-2">
-                    <button onclick="loadLesson9()" class="text-fuchsia-400 hover:text-fuchsia-300 hover:bg-fuchsia-900/30 text-[9px] md:text-xs font-bold border border-fuchsia-900/50 px-3 py-1 rounded-lg transition"><span id="t-restore">RESTAURAR AULA</span></button>
-                    <button onclick="clearGrid()" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 text-[9px] md:text-xs font-bold border border-red-900/50 px-3 py-1 rounded-lg transition"><span id="t-clear">LIMPAR</span></button>
+                    <button onclick="loadLesson9()" class="text-fuchsia-400 hover:text-fuchsia-300 hover:bg-fuchsia-900/30 text-[9px] md:text-xs font-bold border border-fuchsia-900/50 px-2.5 py-1 rounded-lg transition"><span id="t-restore">RESTAURAR</span></button>
+                    <button onclick="clearGrid()" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 text-[9px] md:text-xs font-bold border border-red-900/50 px-2.5 py-1 rounded-lg transition"><span id="t-clear">LIMPAR</span></button>
                 </div>
             </div>
 
-            <!-- Marcadores de Tempo -->
-            <div class="flex mb-4 ml-[70px] md:ml-[140px] border-b-4 border-slate-600 pb-2">
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">1</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">2</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">3</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">4</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
+            <!-- Marcadores de Tempo (Destacando o 3 Vazio nos pés e a surpresa no 3e!) -->
+            <div class="flex items-end mb-3 ml-[58px] sm:ml-[78px] md:ml-[118px] border-b-4 border-slate-600 pb-2">
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-red-950/60 text-red-300 border-b-2 border-red-500 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">1</div>
+                <div class="flex-1 text-center text-slate-400 font-bold text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1">e</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-indigo-900/60 text-indigo-300 border-b-2 border-indigo-400 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">2</div>
+                <div class="flex-1 text-center text-slate-400 font-bold text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1">e</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-slate-900/40 text-yellow-300 rounded-t mx-0.5 md:mx-1 pt-1 border border-dashed border-yellow-500/60" title="Armadilha do 3: Sem Bumbo aqui!">3</div>
+                <div class="flex-1 text-center text-fuchsia-300 font-black text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1 bg-fuchsia-950/70 border-b-2 border-fuchsia-400 rounded-t" title="Bumbo Surpresa no 'e' do 3!">e!</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-indigo-900/60 text-indigo-300 border-b-2 border-indigo-400 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">4</div>
+                <div class="flex-1 text-center text-slate-400 font-bold text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1">e</div>
             </div>
 
-            <!-- LINHA CHIMBAL -->
-            <div class="flex items-center mb-4 p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
+            <!-- LINHA 1: CHIMBAL FECHADO -->
+            <div class="flex items-center mb-2 md:mb-3 p-1.5 md:p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
                     </div>
-                    <span id="t-instHihat" class="text-[8px] md:text-xs font-bold text-yellow-400 uppercase hidden md:block tracking-widest">CHIMBAL</span>
+                    <span id="t-instHihatC" class="text-[6px] md:text-[9px] font-bold text-yellow-400 uppercase hidden sm:block tracking-wider">CHIMBAL</span>
                 </div>
-                <div id="row-hihatC" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-hihatC" class="flex-1 flex items-center"></div>
             </div>
 
-            <!-- LINHA CAIXA -->
-            <div class="flex items-center mb-4 p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
+            <!-- LINHA 2: CAIXA -->
+            <div class="flex items-center mb-2 md:mb-3 p-1.5 md:p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/><line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/><line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/></svg>
                     </div>
-                    <span id="t-instSnare" class="text-[8px] md:text-xs font-bold text-indigo-400 uppercase hidden md:block tracking-widest">CAIXA</span>
+                    <span id="t-instSnare" class="text-[6px] md:text-[9px] font-bold text-indigo-400 uppercase hidden sm:block tracking-wider">CAIXA</span>
                 </div>
-                <div id="row-snare" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-snare" class="flex-1 flex items-center"></div>
             </div>
 
-            <!-- LINHA BUMBO -->
-            <div class="flex items-center p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
-                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
+            <!-- LINHA 3: BUMBO (1 e 3e!) -->
+            <div class="flex items-center p-1.5 md:p-2 rounded-2xl bg-fuchsia-950/20 border-2 border-fuchsia-500/40 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-fuchsia-700/50 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#ef4444" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
                     </div>
-                    <span id="t-instKick" class="text-[8px] md:text-xs font-bold text-red-400 uppercase hidden md:block tracking-widest">BUMBO</span>
+                    <span id="t-instKick" class="text-[6px] md:text-[9px] font-bold text-fuchsia-300 uppercase hidden sm:block tracking-wider">BUMBO</span>
                 </div>
-                <div id="row-kick" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-kick" class="flex-1 flex items-center"></div>
             </div>
         </div>
     </div>
 
     <!-- INSTRUÇÕES E CANTO -->
-    <div class="w-full max-w-4xl bg-gradient-to-r from-slate-800 to-slate-900 border-l-4 border-fuchsia-500 p-4 md:p-6 rounded-2xl shadow-xl gpu-accelerated mb-8">
+    <div class="w-full max-w-5xl bg-gradient-to-r from-slate-800 to-slate-900 border-l-4 border-fuchsia-500 p-4 md:p-6 rounded-2xl shadow-xl gpu-accelerated mb-8 print-break print-box">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm md:text-base text-slate-300">
             <div>
                 <h3 class="text-white font-bold fun-font text-xl md:text-2xl mb-4 flex items-center gap-2">
                     <span class="mr-2">💡</span><span id="t-howRead">COMO LER ESTA PARTITURA</span>
                 </h3>
-                <ul class="space-y-4">
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
-                        <span id="t-rule1"><strong class="text-yellow-400">Linha de Cima:</strong> O Chimbal continua batendo em <strong>todos</strong> os quadrados.</span>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-xl">🪤</span>
+                        <span id="t-rule1"><strong class="text-fuchsia-400">A Armadilha do Número 3:</strong> Em todas as aulas até agora, o Bumbo tocava no número 3. Aqui o número <strong>3 fica VAZIO no Bumbo</strong>! No tempo 3 só a tua Mão Direita toca sozinha no Chimbal (<strong>"tss"</strong>)!</span>
                     </li>
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/><line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/><line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/></svg>
-                        <span id="t-rule2"><strong class="text-indigo-400">Linha do Meio:</strong> A Caixa bate forte nos números <strong>2</strong> e <strong>4</strong>.</span>
+                    <li class="flex items-start gap-3">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 flex-shrink-0"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
+                        <span id="t-rule2"><strong class="text-red-400">O Bumbo Surpresa no 'e' do 3:</strong> Logo depois de a Mão Direita bater no 3, o teu Pé Direito entra de surpresa na letra <strong>'e' do 3</strong> (<strong>"BUM!"</strong>) e empurra a música direto para a Caixa do tempo 4 (<strong>"TÁ!"</strong>)!</span>
                     </li>
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
-                        <span id="t-rule3"><strong class="text-red-400">Linha de Baixo:</strong> O Bumbo bate no 1, e faz uma surpresa aparecendo na letra <strong>'e'</strong> logo depois do 3!</span>
+                    <li class="flex items-start gap-3">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 flex-shrink-0"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
+                        <span id="t-rule3"><strong class="text-yellow-400">A Sequência Mágica "tss - BUM - TÁ!":</strong> Nos tempos 3, 'e' do 3 e 4 fazes: <strong>Chimbal no 3 ("tss") ➔ Bumbo no 'e' ("BUM!") ➔ Caixa no 4 ("TÁ!")</strong>!</span>
                     </li>
                 </ul>
             </div>
             
-            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 flex flex-col justify-center text-center shadow-inner">
+            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 flex flex-col justify-center text-center shadow-inner print-box">
                 <h3 class="text-fuchsia-400 font-bold fun-font text-xl md:text-2xl mb-2 flex items-center justify-center">
                     <span class="mr-2">🎤</span> <span id="t-vocalTitle">CANTE O RITMO:</span>
                 </h3>
-                <p id="t-vocalSub" class="text-slate-400 mb-4 text-sm italic">A melhor forma de aprender é cantando antes de tocar!</p>
-                <div class="bg-slate-900 p-4 rounded-xl border border-slate-600">
-                    <p id="t-vocalText" class="text-lg md:text-xl font-bold text-white fun-font tracking-widest leading-loose">
-                        BUM-tss, TÁ-tss, tss-BUM, TÁ-tss
+                <p id="t-vocalSub" class="text-slate-400 mb-3 text-sm italic">Repara no "tss - BUM!" na segunda linha antes da Caixa!</p>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-600 print-box">
+                    <p id="t-vocalText" class="text-base md:text-xl font-bold text-white fun-font tracking-wider leading-relaxed">
+                        <span class="text-red-400">BUM</span> - tss, <span class="text-indigo-400">TÁ!</span> - tss,<br>
+                        <span class="text-yellow-300">tss</span> - <span class="text-fuchsia-400">BUM!</span>, <span class="text-indigo-400">TÁ!</span> - tss
                     </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- DICA DO PROFESSOR (TÉCNICA) -->
-    <div class="w-full max-w-4xl bg-slate-900/90 border-4 border-fuchsia-500/50 p-6 md:p-10 rounded-[3rem] shadow-2xl mb-12">
+    <!-- INFOGRÁFICO TÉCNICO PASSO A PASSO EMBUTIDO (OTIMIZADO P/ ECRÃ E IMPRESSÃO BRANCA A4) -->
+    <div class="w-full max-w-5xl bg-slate-900 border-4 border-fuchsia-500/60 p-4 sm:p-6 md:p-8 rounded-[2.5rem] shadow-2xl mb-10 print-break print-box">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-400 fun-font flex items-center gap-2">
+                <span>📐</span> <span id="t-infoTitle">Infográfico Técnico: Como Vencer a Armadilha do Tempo 3</span>
+            </h2>
+            
+            <div class="no-print">
+                <input type="file" id="custom-info-upload" class="hidden" accept="image/*" onchange="loadCustomInfographic(event)">
+                <button onclick="document.getElementById('custom-info-upload').click()" class="bg-slate-800 hover:bg-slate-700 text-fuchsia-300 border border-fuchsia-500/50 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                    <span>🖼️</span> <span id="t-uploadInfoBtn">Usar Imagem Salva do Dispositivo</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="custom-info-container" class="hidden mb-4 text-center">
+            <img id="custom-info-img" src="" alt="Infográfico Aula 9" class="w-full rounded-2xl border-2 border-fuchsia-500/40 shadow-lg max-h-[550px] object-contain mx-auto">
+            <button onclick="resetInfographic()" class="mt-2 text-xs text-red-400 hover:underline no-print" id="t-resetInfoBtn">Voltar ao Infográfico Interativo Multilíngue</button>
+        </div>
+
+        <!-- INFOGRÁFICO VETORIAL EMBUTIDO (Fundo escuro no ecrã, Fundo 100% Branco na Impressão A4) -->
+        <div id="svg-info-container" class="w-full bg-[#131c31] rounded-2xl border-2 border-slate-700 p-2 md:p-4 overflow-hidden shadow-inner">
+            <svg viewBox="0 0 1000 520" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Fundo Geral -->
+                <rect class="print-svg-bg" x="0" y="0" width="1000" height="520" rx="18" fill="#0f172a"/>
+                <line x1="490" y1="20" x2="490" y2="500" stroke="#d946ef" stroke-width="3" stroke-dasharray="6 6" opacity="0.45"/>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 1: O SEGREDO "TSS ➔ BUM! ➔ TÁ!" (3 ➔ 3e ➔ 4) ESQ   -->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="20" y="35" width="450" height="465" rx="18" fill="#1e293b" stroke="#d946ef" stroke-width="3"/>
+                <rect class="print-svg-card" x="45" y="18" width="400" height="36" rx="10" fill="#0f172a" stroke="#d946ef" stroke-width="2.5"/>
+                <text id="svg-p1-title" x="245" y="42" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">1. A SEQUÊNCIA "TSS ➔ BUM! ➔ TÁ!" (3 ➔ 3e ➔ 4)</text>
+
+                <!-- 3 Colunas Visuais: 3 (Só Chimbal) -> 3e! (Bumbo Surpresa) -> 4 (Caixa) -->
+                <g transform="translate(38, 75)">
+                    <!-- Degrau 1: Tempo 3 (Só Chimbal - Pé Quieto!) -->
+                    <rect class="print-svg-SoftBox" x="0" y="0" width="122" height="205" rx="14" fill="#0f172a" stroke="#eab308" stroke-width="3" stroke-dasharray="6 4"/>
+                    <text x="61" y="36" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="26">3</text>
+                    <ellipse cx="61" cy="84" rx="34" ry="8" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+                    <ellipse cx="61" cy="91" rx="34" ry="8" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+                    <text id="svg-p1-s1" x="61" y="142" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="20">1º "tss"</text>
+                    <text id="svg-p1-s1Sub" x="61" y="175" text-anchor="middle" fill="#fef08a" font-family="Nunito, sans-serif" font-weight="900" font-size="12">🪤 Pé Quieto no 3!</text>
+
+                    <!-- Seta 1 -->
+                    <text x="135" y="108" text-anchor="middle" fill="#f0abfc" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">➔</text>
+
+                    <!-- Degrau 2: 'e' do 3 (Bumbo Surpresa - Pé Direito) -->
+                    <rect class="print-svg-SoftBox" x="146" y="0" width="122" height="205" rx="14" fill="#4a044e" stroke="#d946ef" stroke-width="3.5"/>
+                    <text x="207" y="36" text-anchor="middle" fill="#f5d0fe" font-family="Fredoka, sans-serif" font-weight="700" font-size="26">3 e!</text>
+                    <circle cx="207" cy="88" r="24" fill="#fae8ff" stroke="#d946ef" stroke-width="4"/>
+                    <text id="svg-p1-s2" x="207" y="142" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="20">2º "BUM!"</text>
+                    <text id="svg-p1-s2Sub" x="207" y="175" text-anchor="middle" fill="#f5d0fe" font-family="Nunito, sans-serif" font-weight="900" font-size="12">🧩 Pé no 'e' do 3!</text>
+
+                    <!-- Seta 2 -->
+                    <text x="281" y="108" text-anchor="middle" fill="#a5b4fc" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">➔</text>
+
+                    <!-- Degrau 3: Tempo 4 (Caixa Forte - Mão Esquerda) -->
+                    <rect class="print-svg-SoftBox" x="292" y="0" width="122" height="205" rx="14" fill="#0f172a" stroke="#6366f1" stroke-width="3"/>
+                    <text x="353" y="36" text-anchor="middle" fill="#818cf8" font-family="Fredoka, sans-serif" font-weight="700" font-size="26">4</text>
+                    <rect x="318" y="72" width="70" height="32" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4"/>
+                    <line x1="318" y1="88" x2="388" y2="88" stroke="#4f46e5" stroke-width="2"/>
+                    <text id="svg-p1-s3" x="353" y="142" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="20">3º "TÁ!"</text>
+                    <text id="svg-p1-s3Sub" x="353" y="175" text-anchor="middle" fill="#a5b4fc" font-family="Nunito, sans-serif" font-weight="900" font-size="12">Mão Esq. no 4!</text>
+                </g>
+
+                <!-- Resumo Quadro 1 -->
+                <rect class="print-svg-SoftBox" x="40" y="305" width="410" height="175" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <text id="svg-p1-boxTitle" x="245" y="338" text-anchor="middle" fill="#e879f9" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">Por que se chama "Groove Quebrado"?</text>
+                <text id="svg-p1-boxL1" x="245" y="370" text-anchor="middle" fill="#cbd5e1" font-family="Nunito, sans-serif" font-weight="700" font-size="13.5">Porque "quebramos" o hábito de pisar no número 3!</text>
+                <text id="svg-p1-boxL2" x="245" y="398" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="14">No número 3, a Mão Direita bate SOZINHA no Chimbal.</text>
+                <text id="svg-p1-boxL3" x="245" y="426" text-anchor="middle" fill="#fde047" font-family="Nunito, sans-serif" font-weight="800" font-size="14">Só um instante depois é que o Pé Direito pisa no 'e' do 3,</text>
+                <text id="svg-p1-boxL4" x="245" y="454" text-anchor="middle" fill="#f0abfc" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">lançando a música para a Caixa do 4: "tss - BUM - TÁ!"</text>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 2: A ARMADILHA DO 3 (ERRADO vs CERTO) TOPO DIREITA -->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="515" y="35" width="465" height="215" rx="18" fill="#1e293b" stroke="#ef4444" stroke-width="3"/>
+                <rect class="print-svg-card" x="545" y="18" width="405" height="36" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="2.5"/>
+                <text id="svg-p2-title" x="747" y="42" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">2. NÃO CAIAS NA ARMADILHA DO NÚMERO 3!</text>
+
+                <g transform="translate(540, 75)">
+                    <!-- Errado: Pisar no 3 por hábito -->
+                    <rect class="print-svg-SoftBox" x="0" y="0" width="195" height="145" rx="14" fill="#0f172a" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/>
+                    <text id="svg-p2-wrongTitle" x="97" y="28" text-anchor="middle" fill="#f87171" font-family="Fredoka, sans-serif" font-weight="700" font-size="14.5">❌ ROCK QUADRADO (No 3)</text>
+                    <text x="97" y="75" text-anchor="middle" fill="#fca5a5" font-family="Fredoka, sans-serif" font-weight="700" font-size="20">3: BUM - e: tss</text>
+                    <text id="svg-p2-wrongSub" x="97" y="115" text-anchor="middle" fill="#cbd5e1" font-family="Nunito, sans-serif" font-weight="800" font-size="12.5">Aqui o pé caiu no 3 por hábito!</text>
+
+                    <!-- Certo: Esperar o 3 passar e pisar no 3e! -->
+                    <rect class="print-svg-SoftBox" x="220" y="0" width="195" height="145" rx="14" fill="#0f172a" stroke="#22c55e" stroke-width="3"/>
+                    <text id="svg-p2-rightTitle" x="317" y="28" text-anchor="middle" fill="#4ade80" font-family="Fredoka, sans-serif" font-weight="700" font-size="14.5">✅ GROOVE QUEBRADO (3e!)</text>
+                    <text x="317" y="75" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="21">3: tss ➔ e: BUM!</text>
+                    <text id="svg-p2-rightSub" x="317" y="115" text-anchor="middle" fill="#bbf7d0" font-family="Nunito, sans-serif" font-weight="800" font-size="12.5">1º Mão no 3, 2º Pé no 'e'!</text>
+                </g>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 3: COMO TREINAR EM 2 ETAPAS (BAIXO DIREITA)        -->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="515" y="275" width="465" height="225" rx="18" fill="#1e293b" stroke="#eab308" stroke-width="3"/>
+                <rect class="print-svg-card" x="545" y="258" width="405" height="36" rx="10" fill="#0f172a" stroke="#eab308" stroke-width="2.5"/>
+                <text id="svg-p3-title" x="747" y="282" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">3. COMO TREINAR EM 2 ETAPAS FÁCEIS</text>
+
+                <g transform="translate(545, 310)">
+                    <rect class="print-svg-SoftBox" x="10" y="5" width="385" height="115" rx="14" fill="#0f172a" stroke="#eab308" stroke-width="2.5"/>
+                    <text id="svg-p3-step1" x="202" y="38" text-anchor="middle" fill="#e879f9" font-family="Fredoka, sans-serif" font-weight="700" font-size="15.5">ETAPA 1 (ESQUELETO): Silêncio no 3!</text>
+                    <text id="svg-p3-step1Sub" x="202" y="62" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="800" font-size="13.5">Conta "3" em voz alta sem tocar nada e pisa no "e"!</text>
+                    <text id="svg-p3-step2" x="202" y="95" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="15.5">ETAPA 2 (COMPLETO): Usa o Chimbal do 3 como guia!</text>
+                </g>
+
+                <text id="svg-p3-bottomText" x="747" y="472" text-anchor="middle" fill="#fde047" font-family="Nunito, sans-serif" font-weight="900" font-size="13.5">Quando dominares este ritmo, os teus pés são 100% independentes!</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- DICA DO PROFESSOR (TÉCNICA AVANÇADA PARA CRIANÇAS) -->
+    <div class="w-full max-w-5xl bg-slate-900/90 border-4 border-fuchsia-500/50 p-6 md:p-10 rounded-[3rem] shadow-2xl mb-12 print-break print-box">
         <h2 class="text-3xl md:text-4xl font-bold text-fuchsia-400 fun-font mb-6 text-center flex justify-center items-center gap-3">
             <span class="mr-2">👨‍🏫</span> <span id="t-tipTitle">Dicas do Professor</span>
         </h2>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg hover:border-fuchsia-400 transition-colors">
-                <div class="text-5xl mb-4 text-center">🪤</div>
-                <h3 id="t-tip1" class="text-xl font-bold text-white mb-3 text-center">A Armadilha do Tempo 3</h3>
-                <p id="t-tip1Desc" class="text-slate-300 text-sm leading-relaxed text-justify">O nosso cérebro quer sempre que o bumbo bata junto com o número (no tempo forte). O maior desafio aqui é <strong>não bater</strong> o bumbo no número 3! Você tem que bater apenas a mão direita (chimbal) no 3, e só um instante depois, o pé direito pisa.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🪤</div>
+                <h3 id="t-tip1" class="text-lg font-bold text-white mb-2 text-center">1. A Armadilha do Tempo 3</h3>
+                <p id="t-tip1Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">O nosso cérebro adora bater o pé nos números fortes (1 e 3). Aqui tens de enganar o cérebro: no número <strong>3</strong>, congela o pé direito! Deixa a Mão Direita bater sozinha no Chimbal (<strong>"tss"</strong>) e só depois pisa no <strong>'e'</strong>!</p>
             </div>
             
-            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg hover:border-fuchsia-400 transition-colors">
-                <div class="text-5xl mb-4 text-center">🤐</div>
-                <h3 id="t-tip2" class="text-xl font-bold text-white mb-3 text-center">O Segredo do Pé Esquerdo</h3>
-                <p id="t-tip2Desc" class="text-slate-300 text-sm leading-relaxed text-justify">Até agora focámos nas mãos e no pé direito, mas lembre-se: para o Chimbal fazer esse som curto de "Tss", o seu <strong>pé esquerdo</strong> tem que estar pressionando o pedal do chimbal para baixo o tempo todo, mantendo os pratos fechados!</p>
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🚀</div>
+                <h3 id="t-tip2" class="text-lg font-bold text-white mb-2 text-center">2. O Trampolim "BUM ➔ TÁ!"</h3>
+                <p id="t-tip2Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">Como o Bumbo entra atrasado na letra <strong>'e' do 3</strong>, ele fica coladinho à Caixa do número <strong>4</strong>! Pensa neles como uma dupla rápida Pé ➔ Mão: <strong>"BUM - TÁ!"</strong> (`3e ➔ 4`).</p>
+            </div>
+
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🖨️</div>
+                <h3 id="t-tip3" class="text-lg font-bold text-white mb-2 text-center">3. Imprime em Fundo Branco</h3>
+                <p id="t-tip3Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">Clica em <strong>"🖨️ IMPRIMIR (A4)"</strong> no topo da página! A tua folha é impressa com fundo 100% branco e letras pretas para poupar tinta e estudares na bateria.</p>
             </div>
         </div>
     </div>
 
-    <!-- SOBRE A AULA -->
-    <div class="w-full max-w-4xl bg-slate-800/80 border border-slate-700 p-4 md:p-8 rounded-3xl shadow-xl gpu-accelerated mb-8">
+    <!-- SOBRE A AULA (MÚSICAS FAMOSAS E BPM EXATO PARA TREINAR) -->
+    <div class="w-full max-w-5xl bg-slate-800/80 border border-slate-700 p-4 md:p-8 rounded-3xl shadow-xl gpu-accelerated mb-8 print-break print-box">
         <h3 class="text-white font-bold fun-font text-2xl md:text-3xl mb-6 flex items-center gap-3 border-b border-slate-700 pb-3">
-            <span class="mr-2">📖</span> <span id="t-aboutTitle">Sobre esta Aula</span>
+            <span class="mr-2">🧒</span> <span id="t-aboutTitle">Conversa de Baterista: Que Músicas Tocar?</span>
         </h3>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-slate-300 leading-relaxed">
             
             <div class="space-y-5">
                 <div>
-                    <h4 id="t-aboutDesc1" class="text-fuchsia-400 font-bold mb-1 uppercase tracking-wider">O que é o Groove Quebrado?</h4>
-                    <p id="t-aboutDesc1Text">Chamamos de "quebrado" porque quebramos a expectativa do ouvinte. Quando tiramos o bumbo do número 3 e colocamos na letra "e", a música ganha um "arrasto" ou um "puxão" muito groovado.</p>
+                    <h4 id="t-aboutDesc1" class="text-fuchsia-400 font-bold mb-1 uppercase tracking-wider">O Nascimento do "Swing" e do Funk Rock!</h4>
+                    <p id="t-aboutDesc1Text">Quando tiramos o Bumbo do número 3 e o atrasamos para a letra <strong>'e' do 3</strong>, o ritmo deixa de marchar reto como um robô e ganha um "puxão" cheio de estilo! É o primeiro grande passo para tocar Funk, Soul, Hip-Hop e Rock moderno.</p>
                 </div>
                 
                 <div>
-                    <h4 id="t-aboutDesc2" class="text-fuchsia-400 font-bold mb-1 uppercase tracking-wider">Coordenação Avançada</h4>
-                    <p id="t-aboutDesc2Text">Esta lição é um marco. Se conseguir descolar o seu pé direito da batida principal da sua mão direita, a sua coordenação motora atingiu um novo nível. É a partir daqui que se formam os verdadeiros bateristas!</p>
+                    <h4 id="t-aboutDesc2" class="text-fuchsia-400 font-bold mb-1 uppercase tracking-wider">3 Músicas Famosas com este Ritmo e BPM!</h4>
+                    <p id="t-aboutDesc2Text">
+                        • <strong>A 75 BPM (Botão Soul / Treino):</strong> Tocas o balanço suave de clássicos de Soul como <em>"Ain't No Sunshine"</em> (Bill Withers)!<br>
+                        • <strong>A 92 BPM (Botão Chili Peppers):</strong> Tocas na velocidade exata do groove quebrado de <em>"Give It Away"</em> (Red Hot Chili Peppers) e de <em>"Boulevard of Broken Dreams"</em> (Green Day)!<br>
+                        • <strong>A 112 BPM (Botão Crazy / Pop):</strong> Tocas exatamente a batida principal do mega sucesso mundial <em>"Crazy"</em> (Gnarls Barkley)!
+                    </p>
                 </div>
             </div>
 
-            <div class="bg-slate-900/50 p-6 rounded-2xl border border-yellow-500/30 flex flex-col justify-center shadow-inner">
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-fuchsia-500/30 flex flex-col justify-center shadow-inner print-box">
                 <h4 id="t-challengeTitle" class="text-yellow-400 font-bold mb-3 uppercase tracking-wider text-lg flex items-center gap-2">
-                    🏆 O Desafio da Paciência
+                    🏆 O Desafio da Paciência no 3
                 </h4>
                 <p id="t-challengeText" class="text-sm md:text-base">
-                    Ajuste o simulador para <strong>70 BPM (Médio)</strong>. O desafio é controlar a ansiedade do seu pé direito. Espere a mão direita bater sozinha no 3, e só então pise! Tente fazer 8 compassos sem cair na "armadilha".
+                    <strong>Missão 1:</strong> Começa na <strong>Etapa 1 (Esqueleto)</strong> a <strong>75 BPM</strong>, conta os números em voz alta e espera o 3 passar em silêncio antes de pisar no "e".<br><br>
+                    <strong>Missão 2:</strong> Muda para a <strong>Etapa 2 (Completo)</strong>, clica em <strong>92 BPM (Chili Peppers)</strong> ou <strong>112 BPM (Crazy)</strong> e toca 8 compassos seguidos sem pisar no número 3!
                 </p>
             </div>
         </div>
     </div>
 
     <!-- BOTTOM MENU BUTTON -->
-    <div class="w-full max-w-6xl flex justify-center mb-8 mt-4">
-        <a href="https://espaco-liberdade.github.io/drumkids" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white border-2 border-indigo-400 px-8 py-4 rounded-full font-bold transition-all flex items-center gap-3 fun-font text-xl md:text-2xl shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_30px_rgba(79,70,229,0.7)] transform hover:-translate-y-1">
-            <span>🏠</span> <span id="t-backBtnBottom">BACK TO MAIN MENU</span>
+    <div class="w-full max-w-6xl flex justify-center mb-8 mt-4 no-print">
+        <a href="https://espaco-liberdade.github.io/drumkids" class="bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:from-fuchsia-400 hover:to-purple-500 text-white border-2 border-fuchsia-300 px-8 py-4 rounded-full font-black transition-all flex items-center gap-3 fun-font text-xl md:text-2xl shadow-[0_0_20px_rgba(217,70,239,0.4)] hover:shadow-[0_0_30px_rgba(217,70,239,0.7)] transform hover:-translate-y-1">
+            <span>🏠</span> <span id="t-backBtnBottom">VOLTAR AO MENU PRINCIPAL</span>
         </a>
     </div>
 
@@ -305,37 +591,40 @@
 
     <!-- SVGs Ocultos para o Grid -->
     <div style="display:none;">
-        <svg id="svg-hihatC" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-hihatC" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/>
             <ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
             <ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
         </svg>
-        <svg id="svg-snare" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-snare" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/>
             <line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/>
             <line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <svg id="svg-kick" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-kick" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/>
             <rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/>
             <line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/>
         </svg>
-        <svg id="svg-empty" viewBox="0 0 100 100" class="w-full h-full opacity-20 p-2 md:p-3">
+        <svg id="svg-empty" viewBox="0 0 100 100" class="w-full h-full opacity-25 p-1 md:p-2">
             <circle cx="50" cy="50" r="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 2"/>
         </svg>
     </div>
 
     <script>
         // ========================================================
-        // INIT PAGE
+        // INIT PAGE (PADRÃO INICIAL EM PORTUGUÊS 'pt')
         // ========================================================
+        let currentLang = 'pt';
+        let currentStage = 2; // 1 = Esqueleto Quebrado (Sem Chimbal), 2 = Groove Quebrado Completo (Com Chimbal)
+
         function initPage() {
-            setLanguage('en'); // Default to English
+            setLanguage('pt'); // Inicia sempre em Português por padrão!
             loadLesson9();
         }
 
         // ========================================================
-        // AUDIO ENGINE (Synthesizers)
+        // ÁUDIO E SINTETIZADORES FIÉIS AO CURSO
         // ========================================================
         let audioCtx;
         let audioUnlocked = false;
@@ -402,35 +691,82 @@
         }
 
         // ========================================================
-        // SEQUENCER STATE
+        // ESTADO DO SEQUENCIADOR DE 8 PASSOS (1 e 2 e 3 e 4 e)
         // ========================================================
         const STEPS = 8;
         let isPlaying = false; 
         let isMetronomeOn = false; 
         let currentStep = 0; 
+        let manualStepCursor = -1;
         let nextNoteTime = 0.0; 
-        let bpm = 70;
+        let bpm = 92;
         
-        let grid = { hihatC: [0,0,0,0,0,0,0,0], snare: [0,0,0,0,0,0,0,0], kick: [0,0,0,0,0,0,0,0] };
+        let grid = { 
+            hihatC: [1,1,1,1,1,1,1,1], 
+            snare:  [0,0,1,0,0,0,1,0], 
+            kick:   [1,0,0,0,0,1,0,0] 
+        };
 
         const svgHihatC = document.getElementById('svg-hihatC').outerHTML;
         const svgSnare = document.getElementById('svg-snare').outerHTML;
         const svgKick = document.getElementById('svg-kick').outerHTML;
         const svgEmpty = document.getElementById('svg-empty').outerHTML;
 
+        function getHandLabels() {
+            const map = {
+                pt: { r: 'D', l: 'E!', trapTag: '🪤 3 VAZIO!', hitTag: '🧩 SURPRESA (3e!)' },
+                en: { r: 'R', l: 'L!', trapTag: '🪤 EMPTY 3!', hitTag: '🧩 SURPRISE (3e!)' },
+                es: { r: 'D', l: 'I!', trapTag: '🪤 ¡3 VACÍO!', hitTag: '🧩 SORPRESA (3e!)' },
+                it: { r: 'D', l: 'S!', trapTag: '🪤 3 VUOTO!', hitTag: '🧩 SORPRESA (3e!)' },
+                de: { r: 'R', l: 'L!', trapTag: '🪤 3 LEER!', hitTag: '🧩 ÜBERRASCHUNG (3e!)' }
+            };
+            return map[currentLang] || map.pt;
+        }
+
         function createRow(inst, id, activeSvg) {
-            const container = document.getElementById(id); container.innerHTML = '';
+            const container = document.getElementById(id); 
+            container.innerHTML = '';
+            const labels = getHandLabels();
+
             grid[inst].forEach((state, i) => {
-                const btn = document.createElement('button'); const isMainBeat = i % 2 === 0; 
-                let cls = "grid-btn relative w-full h-10 md:h-16 rounded-xl flex items-center justify-center border-2 md:border-4 overflow-hidden mx-0.5 md:mx-1 ";
+                const btn = document.createElement('button'); 
+                const isMainBeat = (i % 2 === 0);
+                const isSurpriseKick = (inst === 'kick' && !isMainBeat && state);
                 
-                // Color classes updated for Lesson 9 Theme (Fuchsia/Purple)
-                if (inst === 'hihatC') cls += state ? "neon-box-yellow bg-yellow-900/40 border-yellow-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
-                else if (inst === 'snare') cls += state ? "neon-box-blue bg-indigo-900/40 border-indigo-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
-                else if (inst === 'kick') cls += state ? "neon-box-red bg-fuchsia-900/40 border-fuchsia-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
+                let cls = "grid-btn relative flex-1 h-12 sm:h-15 md:h-16 rounded-xl flex items-center justify-center border-2 md:border-4 overflow-hidden mx-0.5 md:mx-1 ";
+                if (manualStepCursor === i) cls += "step-column-highlight ";
                 
-                btn.className = cls; btn.innerHTML = state ? activeSvg : svgEmpty;
-                btn.onclick = () => { grid[inst][i] ^= 1; render(); }; 
+                if (inst === 'hihatC') {
+                    cls += state ? "neon-box-yellow bg-yellow-900/40 border-yellow-400" : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                } else if (inst === 'snare') {
+                    cls += state ? "neon-box-blue bg-indigo-900/50 border-indigo-400" : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                } else if (inst === 'kick') {
+                    cls += state ? (isSurpriseKick ? "neon-box-fuchsia bg-fuchsia-950/60 border-fuchsia-400" : "neon-box-red bg-red-900/40 border-red-500") : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                }
+                
+                // Etiquetas Didáticas em cada nota ativa
+                let badgeHTML = '';
+                if (state) {
+                    if (inst === 'hihatC') {
+                        badgeHTML = `<span class="badge-r absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${labels.r}</span>`;
+                    } else if (inst === 'snare') {
+                        badgeHTML = `<span class="badge-l absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${labels.l}</span>`;
+                    } else if (inst === 'kick') {
+                        if (isMainBeat) {
+                            badgeHTML = `<span class="badge-kick absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${(i/2)+1}!</span>`;
+                        } else {
+                            badgeHTML = `<span class="badge-broken absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">e!</span>`;
+                        }
+                    }
+                }
+
+                btn.className = cls; 
+                btn.innerHTML = badgeHTML + (state ? activeSvg : svgEmpty);
+                btn.onclick = () => { 
+                    initAudio();
+                    grid[inst][i] ^= 1; 
+                    render(); 
+                }; 
                 container.appendChild(btn);
             });
         }
@@ -442,41 +778,119 @@
         }
 
         function nextNote() {
-            const secondsPerBeat = 60.0 / bpm; nextNoteTime += 0.5 * secondsPerBeat; currentStep = (currentStep + 1) % STEPS;
+            const secondsPerBeat = 60.0 / bpm; 
+            nextNoteTime += 0.5 * secondsPerBeat; 
+            currentStep = (currentStep + 1) % STEPS;
         }
 
         function scheduleNote(step, time) {
             if (grid.hihatC[step]) playHiHatC(time);
+            if (grid.snare[step]) playSnare(time);
             if (grid.kick[step]) playKick(time); 
-            if (grid.snare[step]) playSnare(time); 
             
-            if (isMetronomeOn && step % 2 === 0) playClick(time, (step === 0));
-            setTimeout(() => { updateVisuals(step); }, (time - audioCtx.currentTime) * 1000);
+            if (isMetronomeOn && step % 2 === 0) {
+                playClick(time, (step === 0));
+            }
+            setTimeout(() => { updateVisuals(step); }, Math.max(0, (time - audioCtx.currentTime) * 1000));
         }
 
         function updateVisuals(step) {
-            if (step % 2 === 0) {
-                const beatNumber = (step / 2) + 1; document.getElementById('beat-counter').innerText = beatNumber;
-                for(let i=1; i<=4; i++) {
+            const isMainBeat = (step % 2 === 0);
+            const beatNumber = Math.floor(step / 2) + 1;
+
+            document.getElementById('beat-counter').innerText = isMainBeat ? beatNumber : "e!";
+            
+            if (isMainBeat) {
+                for (let i = 1; i <= 4; i++) {
                     const light = document.getElementById(`light-${i}`);
-                    if(i === beatNumber) {
-                        light.className = "metronome-active w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-yellow-200 transition-all duration-75";
-                        setTimeout(() => { light.className = "indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-300"; }, 150);
+                    if (i === beatNumber) {
+                        light.className = "metronome-active w-6 h-6 rounded-full border-2 flex items-center justify-center text-[10px] font-black transition-all duration-75";
+                        setTimeout(() => {
+                            light.className = "indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-300";
+                        }, 160);
                     }
                 }
-            } else { document.getElementById('beat-counter').innerText = "&"; }
+            }
 
+            // Atualiza Monitor da Armadilha do 3 vs Surpresa 3e!
+            const trapTag = document.getElementById('broken-tag-trap');
+            const hitTag = document.getElementById('broken-tag-hit');
+            const statusEl = document.getElementById('broken-status-display');
+
+            if (step === 4 && !grid.kick[4]) {
+                trapTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-amber-500 text-slate-950 scale-110 transition-all";
+                hitTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "🪤 3 VAZIO! (SÓ TSS)";
+            } else if (step === 5 && grid.kick[5]) {
+                trapTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                hitTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs badge-broken scale-110 transition-all";
+                statusEl.innerHTML = "🧩 BUM! (NO 'e' DO 3!)";
+            } else if (grid.snare[step]) {
+                trapTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                hitTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = `💥 TÁ! (CAIXA NO ${beatNumber})`;
+            } else if (step === 0 && grid.kick[0]) {
+                trapTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                hitTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "🦶 BUMBO NO 1!";
+            } else {
+                trapTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                hitTag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "🧩 BROKEN GROOVE";
+            }
+
+            // Anima quadradinhos da coluna atual
             ['hihatC', 'snare', 'kick'].forEach(inst => {
                 const el = document.getElementById(`row-${inst}`).children[step];
                 if(el) {
-                    const ob = el.style.backgroundColor; el.style.backgroundColor = 'rgba(255,255,255,0.2)';
-                    setTimeout(() => el.style.backgroundColor = ob, 100);
+                    const ob = el.style.backgroundColor; 
+                    el.style.backgroundColor = 'rgba(255,255,255,0.28)';
+                    setTimeout(() => el.style.backgroundColor = ob, 90);
                 }
                 if (el && grid[inst][step]) {
                     const svg = el.querySelector('svg');
-                    if(svg) { svg.classList.add('beat-active'); setTimeout(() => svg.classList.remove('beat-active'), 150); }
+                    if(svg) { svg.classList.add('beat-active'); setTimeout(() => svg.classList.remove('beat-active'), 130); }
                 }
             });
+
+            updateCoachMessage(step);
+        }
+
+        function updateCoachMessage(step) {
+            const t = translations[currentLang] || translations.pt;
+            const msgEl = document.getElementById('coach-message');
+            if (!msgEl) return;
+
+            if (step === 0) {
+                msgEl.innerHTML = t.coachStep0;
+            } else if (step === 2) {
+                msgEl.innerHTML = t.coachStep2;
+            } else if (step === 4) {
+                msgEl.innerHTML = t.coachStep3Trap;
+            } else if (step === 5) {
+                msgEl.innerHTML = t.coachStep3e;
+            } else if (step === 6) {
+                msgEl.innerHTML = t.coachStep4;
+            } else {
+                msgEl.innerHTML = t.coachStepHH;
+            }
+        }
+
+        // Função do Botão Passo-a-Passo ("👣 Passo")
+        function stepForward() {
+            initAudio();
+            if (isPlaying) {
+                document.getElementById('playBtn').click();
+            }
+            manualStepCursor = (manualStepCursor + 1) % STEPS;
+            const now = audioCtx.currentTime;
+
+            if (grid.hihatC[manualStepCursor]) playHiHatC(now);
+            if (grid.snare[manualStepCursor]) playSnare(now);
+            if (grid.kick[manualStepCursor]) playKick(now);
+
+            render();
+            updateVisuals(manualStepCursor);
         }
 
         function scheduler() {
@@ -485,8 +899,13 @@
         }
 
         document.getElementById('playBtn').onclick = () => {
-            initAudio(); isPlaying = !isPlaying;
-            const btn = document.getElementById('playBtn'); const txt = document.getElementById('t-play'); const icon = document.getElementById('playIcon');
+            initAudio(); 
+            isPlaying = !isPlaying;
+            manualStepCursor = -1;
+            render();
+            const btn = document.getElementById('playBtn'); 
+            const txt = document.getElementById('t-play'); 
+            const icon = document.getElementById('playIcon');
             if (isPlaying) {
                 currentStep = 0; nextNoteTime = audioCtx.currentTime + 0.05; scheduler();
                 btn.classList.replace('from-fuchsia-500', 'from-red-500'); btn.classList.replace('to-purple-600', 'to-red-700');
@@ -502,147 +921,354 @@
         function toggleMetronome() {
             initAudio(); isMetronomeOn = !isMetronomeOn;
             const btn = document.getElementById('metronomeBtn');
-            if(isMetronomeOn) { btn.classList.add('btn-metronome-on'); btn.classList.remove('bg-slate-700'); } 
-            else { btn.classList.remove('btn-metronome-on'); btn.classList.add('bg-slate-700'); }
+            if(isMetronomeOn) { btn.classList.add('border-fuchsia-400', 'bg-fuchsia-900/40'); btn.classList.remove('bg-slate-700'); } 
+            else { btn.classList.remove('border-fuchsia-400', 'bg-fuchsia-900/40'); btn.classList.add('bg-slate-700'); }
         }
 
         function setBPM(newBpm) { bpm = newBpm; document.getElementById('bpm').value = bpm; document.getElementById('bpmDisplay').innerText = bpm; }
         document.getElementById('bpm').oninput = (e) => { setBPM(e.target.value); };
         
-        function clearGrid() { grid.hihatC.fill(0); grid.snare.fill(0); grid.kick.fill(0); render(); }
+        function clearGrid() { 
+            manualStepCursor = -1;
+            grid.hihatC.fill(0); grid.snare.fill(0); grid.kick.fill(0); 
+            render(); 
+        }
 
+        function loadCustomInfographic(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('custom-info-img').src = e.target.result;
+                document.getElementById('custom-info-container').classList.remove('hidden');
+                document.getElementById('svg-info-container').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetInfographic() {
+            document.getElementById('custom-info-container').classList.add('hidden');
+            document.getElementById('svg-info-container').classList.remove('hidden');
+        }
+
+        function updateStageButtons() {
+            const b1 = document.getElementById('btn-stage1');
+            const b2 = document.getElementById('btn-stage2');
+            if (currentStage === 1) {
+                b1.className = "bg-fuchsia-900/60 text-fuchsia-200 border-2 border-fuchsia-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md";
+                b2.className = "bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1";
+            } else {
+                b2.className = "bg-fuchsia-900/60 text-fuchsia-200 border-2 border-fuchsia-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md";
+                b1.className = "bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1";
+            }
+        }
+
+        // Etapa 1: Esqueleto Quebrado (Só Bumbo e Caixa sem Chimbal)
+        function loadStage1() {
+            currentStage = 1;
+            manualStepCursor = -1;
+            grid.hihatC = [0,0,0,0, 0,0,0,0];
+            grid.snare  = [0,0,1,0, 0,0,1,0];
+            grid.kick   = [1,0,0,0, 0,1,0,0];
+            updateStageButtons();
+            setBPM(75);
+            render();
+        }
+
+        // Etapa 2 (Oficial Lição 9): Groove Quebrado Completo (Com Chimbal)
         function loadLesson9() {
-            // AULA 9: Broken Groove (Kick on 1 and 'e' of 3)
-            grid.hihatC = [1,1,1,1,1,1,1,1]; 
-            grid.snare  = [0,0,1,0,0,0,1,0]; 
-            // Kick no 1 (índice 0) e no "e" do 3 (índice 5)
-            grid.kick   = [1,0,0,0,0,1,0,0]; 
-            setBPM(70);
+            currentStage = 2;
+            manualStepCursor = -1;
+            grid.hihatC = [1,1,1,1, 1,1,1,1]; 
+            grid.snare  = [0,0,1,0, 0,0,1,0]; 
+            grid.kick   = [1,0,0,0, 0,1,0,0]; 
+            updateStageButtons();
+            setBPM(92);
             render();
         }
 
         // ========================================================
-        // TRANSLATIONS (i18n) - DE, EN, ES, IT, PT
+        // TRADUÇÕES (i18n) - PT (Padrão), EN, ES, IT, DE
         // ========================================================
         const translations = {
-            en: {
-                backBtn: "BACK TO MENU",
-                backBtnBottom: "BACK TO MAIN MENU",
-                title: "Lesson 9: Broken Groove", subtitle: "The kick surprises on the 'and' of 3!",
-                tempo: "Tempo", play: "PLAY", stop: "STOP", speed: "Speed (BPM)", click: "Click",
-                slow: "Slow", med: "Medium", fast: "Fast", iphone: "📱 iOS Sound: Silent Mode Off",
-                markers: "BEAT MARKERS:", restore: "RESTORE LESSON", clear: "CLEAR",
-                instSnare: "SNARE", instKick: "KICK DRUM", instHihat: "HI-HAT",
-                howRead: "HOW TO READ THIS SCORE",
-                rule1: "<strong class='text-yellow-400'>Top Line:</strong> The Hi-Hat continues playing on <strong>all</strong> squares.",
-                rule2: "<strong class='text-indigo-400'>Middle Line:</strong> The Snare hits hard on numbers <strong>2</strong> and <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Bottom Line:</strong> The Kick hits on 1, and makes a surprise appearance on the <strong>'e'</strong> right after 3!",
-                vocalTitle: "SING THE RHYTHM:", vocalSub: "The best way to learn is by singing before playing!",
-                vocalText: "BOOM-tss, KA-tss, tss-BOOM, KA-tss",
-                tipTitle: "Teacher's Tips",
-                tip1: "The Beat 3 Trap", tip1Desc: "Our brain always wants the kick drum to hit with the number (on the downbeat). The biggest challenge here is <strong>not hitting</strong> the kick drum on number 3! You only hit your right hand (hi-hat) on 3, and just a moment later, the right foot steps.",
-                tip2: "The Left Foot Secret", tip2Desc: "So far we've focused on the hands and right foot, but remember: for the Hi-Hat to make this short 'Tss' sound, your <strong>left foot</strong> has to be pressing the hi-hat pedal down the whole time, keeping the cymbals closed!",
-                aboutTitle: "About this Lesson",
-                aboutDesc1: "What is a Broken Groove?", aboutDesc1Text: "We call it 'broken' because we break the listener's expectation. When we take the kick off number 3 and put it on the letter 'e', the music gets a very groovy 'drag' or 'pull'.",
-                aboutDesc2: "Advanced Coordination", aboutDesc2Text: "This lesson is a milestone. If you can separate your right foot from the main beat of your right hand, your motor coordination has reached a new level. This is where true drummers are forged!",
-                challengeTitle: "The Patience Challenge",
-                challengeText: "Set the simulator to <strong>70 BPM (Medium)</strong>. The challenge is to control your right foot's anxiety. Wait for the right hand to hit alone on 3, and only then step! Try to do 8 measures without falling into the 'trap'.",
-                footer: "© 2026 Olavo Galerani de Almeida. All rights reserved."
-            },
             pt: {
                 backBtn: "SUMÁRIO",
+                printBtn: "IMPRIMIR (A4)",
                 backBtnBottom: "VOLTAR AO MENU PRINCIPAL",
-                title: "Lição 9: Groove Quebrado", subtitle: "O bumbo surpreende na letra 'e' do 3!",
-                tempo: "Tempo", play: "TOCAR", stop: "PARAR", speed: "Velocidade (BPM)", click: "Click",
-                slow: "Lento", med: "Médio", fast: "Rápido", iphone: "📱 Som iOS: Desative o Silencioso",
-                markers: "MARCADORES DE TEMPO:", restore: "RESTAURAR AULA", clear: "LIMPAR",
-                instSnare: "CAIXA", instKick: "BUMBO", instHihat: "CHIMBAL",
+                title: "Lição 9: Groove Quebrado", subtitle: "O Bumbo foge do 3 e surpreende na letra 'e' do 3!",
+                tempo: "Tempo", play: "TOCAR", stop: "PARAR", stepBtn: "Passo", speed: "Velocidade (BPM)", click: "Click",
+                slow: "Soul / Treino", med: "Chili Peppers", fast: "Crazy / Pop", iphone: "📱 Som iOS: Desative o Silencioso",
+                stage1Btn: "Etapa 1: Esqueleto Quebrado (Só Bumbo e Caixa)", stage2Btn: "Etapa 2: Groove Quebrado Completo (Com Chimbal!)",
+                restore: "RESTAURAR", clear: "LIMPAR",
+                coachTitle: "Treinador Interativo de Groove Quebrado:",
+                coachDefault: "Clica em '👣 Passo' para veres como o número 3 fica vazio nos pés e o Bumbo entra de surpresa no 'e' do 3!",
+                coachStep0: "🦶 <strong>TEMPO 1 (BUM!):</strong> O Pé Direito pisa firme no Bumbo para começar o compasso!",
+                coachStep2: "💥 <strong>TEMPO 2 (TÁ!):</strong> A Mão Esquerda bate forte na Caixa!",
+                coachStep3Trap: "🪤 <strong>ARMADILHA DO 3 (SÓ TSS!):</strong> Congela o pé direito! No número 3 só a Mão Direita toca no Chimbal!",
+                coachStep3e: "🧩 <strong>SURPRESA NO 'e' DO 3 (BUM!):</strong> Agora sim! O Pé Direito entra de surpresa no 'e' do 3 antes da Caixa!",
+                coachStep4: "💥 <strong>TEMPO 4 (TÁ!):</strong> A Caixa responde logo depois do Bumbo surpresa ('BUM - TÁ!')!",
+                coachStepHH: "👉 <strong>CHIMBAL ('e'):</strong> A Mão Direita mantém o relógio a funcionar!",
+                legendMain: "1! = No Tempo 1", legendBroken: "3e! = Surpresa no 'e' do 3",
+                instSnare: "CAIXA", instKick: "BUMBO", instHihatC: "CHIMBAL",
                 howRead: "COMO LER ESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Linha de Cima:</strong> O Chimbal continua batendo em <strong>todos</strong> os quadrados.",
-                rule2: "<strong class='text-indigo-400'>Linha do Meio:</strong> A Caixa bate forte nos números <strong>2</strong> e <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Linha de Baixo:</strong> O Bumbo bate no 1, e faz uma surpresa aparecendo na letra <strong>'e'</strong> logo depois do 3!",
-                vocalTitle: "CANTE O RITMO:", vocalSub: "A melhor forma de aprender é cantando antes de tocar!",
-                vocalText: "BUM-tss, TÁ-tss, tss-BUM, TÁ-tss",
+                rule1: "<strong class='text-fuchsia-400'>A Armadilha do Número 3:</strong> Em todas as aulas até agora, o Bumbo tocava no número 3. Aqui o número <strong>3 fica VAZIO no Bumbo</strong>! No tempo 3 só a tua Mão Direita toca sozinha no Chimbal (<strong>'tss'</strong>)!",
+                rule2: "<strong class='text-red-400'>O Bumbo Surpresa no 'e' do 3:</strong> Logo depois de a Mão Direita bater no 3, o teu Pé Direito entra de surpresa na letra <strong>'e' do 3</strong> (<strong>'BUM!'</strong>) e empurra a música direto para a Caixa do tempo 4 (<strong>'TÁ!'</strong>)!",
+                rule3: "<strong class='text-yellow-400'>A Sequência Mágica 'tss - BUM - TÁ!':</strong> Nos tempos 3, 'e' do 3 e 4 fazes: <strong>Chimbal no 3 ('tss') ➔ Bumbo no 'e' ('BUM!') ➔ Caixa no 4 ('TÁ!')</strong>!",
+                vocalTitle: "CANTE O RITMO:", vocalSub: "Repara no 'tss - BUM!' na segunda linha antes da Caixa!",
+                vocalText: "<span class='text-red-400'>BUM</span> - tss, <span class='text-indigo-400'>TÁ!</span> - tss,<br><span class='text-yellow-300'>tss</span> - <span class='text-fuchsia-400'>BUM!</span>, <span class='text-indigo-400'>TÁ!</span> - tss",
+                infoTitle: "Infográfico Técnico: Como Vencer a Armadilha do Tempo 3",
+                uploadInfoBtn: "Usar Imagem Salva do Dispositivo",
+                resetInfoBtn: "Voltar ao Infográfico Interativo Multilíngue",
+                svgP1Title: "1. A SEQUÊNCIA 'TSS ➔ BUM! ➔ TÁ!' (3 ➔ 3e ➔ 4)",
+                svgP1S1: "1º \"tss\"", svgP1S1Sub: "🪤 Pé Quieto no 3!",
+                svgP1S2: "2º \"BUM!\"", svgP1S2Sub: "🧩 Pé no 'e' do 3!",
+                svgP1S3: "3º \"TÁ!\"", svgP1S3Sub: "Mão Esq. no 4!",
+                svgP1BoxTitle: "Por que se chama 'Groove Quebrado'?",
+                svgP1BoxL1: "Porque 'quebramos' o hábito de pisar no número 3!",
+                svgP1BoxL2: "No número 3, a Mão Direita bate SOZINHA no Chimbal.",
+                svgP1BoxL3: "Só um instante depois é que o Pé Direito pisa no 'e' do 3,",
+                svgP1BoxL4: "lançando a música para a Caixa do 4: 'tss - BUM - TÁ!'",
+                svgP2Title: "2. NÃO CAIAS NA ARMADILHA DO NÚMERO 3!",
+                svgP2WrongTitle: "❌ ROCK QUADRADO (No 3)", svgP2WrongSub: "Aqui o pé caiu no 3 por hábito!",
+                svgP2RightTitle: "✅ GROOVE QUEBRADO (3e!)", svgP2RightSub: "1º Mão no 3, 2º Pé no 'e'!",
+                svgP3Title: "3. COMO TREINAR EM 2 ETAPAS FÁCEIS",
+                svgP3Step1: "ETAPA 1 (ESQUELETO): Silêncio no 3!",
+                svgP3Step1Sub: "Conta '3' em voz alta sem tocar nada e pisa no 'e'!",
+                svgP3Step2: "ETAPA 2 (COMPLETO): Usa o Chimbal do 3 como guia!",
+                svgP3BottomText: "Quando dominares este ritmo, os teus pés são 100% independentes!",
                 tipTitle: "Dicas do Professor",
-                tip1: "A Armadilha do Tempo 3", tip1Desc: "O nosso cérebro quer sempre que o bumbo bata junto com o número (no tempo forte). O maior desafio aqui é <strong>não bater</strong> o bumbo no número 3! Você tem que bater apenas a mão direita (chimbal) no 3, e só um instante depois, o pé direito pisa.",
-                tip2: "O Segredo do Pé Esquerdo", tip2Desc: "Até agora focámos nas mãos e no pé direito, mas lembre-se: para o Chimbal fazer esse som curto de 'Tss', o seu <strong>pé esquerdo</strong> tem que estar pressionando o pedal do chimbal para baixo o tempo todo, mantendo os pratos fechados!",
-                aboutTitle: "Sobre esta Aula",
-                aboutDesc1: "O que é o Groove Quebrado?", aboutDesc1Text: "Chamamos de 'quebrado' porque quebramos a expectativa do ouvinte. Quando tiramos o bumbo do número 3 e colocamos na letra 'e', a música ganha um 'arrasto' ou um 'puxão' muito groovado.",
-                aboutDesc2: "Coordenação Avançada", aboutDesc2Text: "Esta lição é um marco. Se conseguir descolar o seu pé direito da batida principal da sua mão direita, a sua coordenação motora atingiu um novo nível. É a partir daqui que se formam os verdadeiros bateristas!",
-                challengeTitle: "O Desafio da Paciência",
-                challengeText: "Ajuste o simulador para <strong>70 BPM (Médio)</strong>. O desafio é controlar a ansiedade do seu pé direito. Espere a mão direita bater sozinha no 3, e só então pise! Tente fazer 8 compassos sem cair na 'armadilha'.",
+                tip1: "1. A Armadilha do Tempo 3", tip1Desc: "O nosso cérebro adora bater o pé nos números fortes (1 e 3). Aqui tens de enganar o cérebro: no número <strong>3</strong>, congela o pé direito! Deixa a Mão Direita bater sozinha no Chimbal (<strong>'tss'</strong>) e só depois pisa no <strong>'e'</strong>!",
+                tip2: "2. O Trampolim 'BUM ➔ TÁ!'", tip2Desc: "Como o Bumbo entra atrasado na letra <strong>'e' do 3</strong>, ele fica coladinho à Caixa do número <strong>4</strong>! Pensa neles como uma dupla rápida Pé ➔ Mão: <strong>'BUM - TÁ!'</strong> (`3e ➔ 4`).",
+                tip3: "3. Imprime em Fundo Branco", tip3Desc: "Clica em <strong>'🖨️ IMPRIMIR (A4)'</strong> no topo da página! A tua folha é impressa com fundo 100% branco e letras pretas para poupar tinta e estudares na bateria.",
+                aboutTitle: "Conversa de Baterista: Que Músicas Tocar?",
+                aboutDesc1: "O Nascimento do 'Swing' e do Funk Rock!", aboutDesc1Text: "Quando tiramos o Bumbo do número 3 e o atrasamos para a letra <strong>'e' do 3</strong>, o ritmo deixa de marchar reto como um robô e ganha um 'puxão' cheio de estilo! É o primeiro grande passo para tocar Funk, Soul, Hip-Hop e Rock moderno.",
+                aboutDesc2: "3 Músicas Famosas com este Ritmo e BPM!", aboutDesc2Text: "• <strong>A 75 BPM (Botão Soul / Treino):</strong> Tocas o balanço suave de clássicos de Soul como <em>'Ain't No Sunshine'</em> (Bill Withers)!<br>• <strong>A 92 BPM (Botão Chili Peppers):</strong> Tocas na velocidade exata do groove quebrado de <em>'Give It Away'</em> (Red Hot Chili Peppers) e de <em>'Boulevard of Broken Dreams'</em> (Green Day)!<br>• <strong>A 112 BPM (Botão Crazy / Pop):</strong> Tocas exatamente a batida principal do mega sucesso mundial <em>'Crazy'</em> (Gnarls Barkley)!",
+                challengeTitle: "O Desafio da Paciência no 3",
+                challengeText: "<strong>Missão 1:</strong> Começa na <strong>Etapa 1 (Esqueleto)</strong> a <strong>75 BPM</strong>, conta os números em voz alta e espera o 3 passar em silêncio antes de pisar no 'e'.<br><br><strong>Missão 2:</strong> Muda para a <strong>Etapa 2 (Completo)</strong>, clica em <strong>92 BPM (Chili Peppers)</strong> ou <strong>112 BPM (Crazy)</strong> e toca 8 compassos seguidos sem pisar no número 3!",
                 footer: "© 2026 Olavo Galerani de Almeida. Todos os direitos reservados."
             },
+            en: {
+                backBtn: "MENU",
+                printBtn: "PRINT (A4)",
+                backBtnBottom: "BACK TO MAIN MENU",
+                title: "Lesson 9: Broken Groove", subtitle: "The Kick skips beat 3 and surprises on the 'e' of 3!",
+                tempo: "Tempo", play: "PLAY", stop: "STOP", stepBtn: "Step", speed: "Speed (BPM)", click: "Click",
+                slow: "Soul / Warmup", med: "Chili Peppers", fast: "Crazy / Pop", iphone: "📱 iOS Sound: Silent Mode Off",
+                stage1Btn: "Stage 1: Broken Skeleton (Kick & Snare Only)", stage2Btn: "Stage 2: Full Broken Groove (With Hi-Hat!)",
+                restore: "RESTORE", clear: "CLEAR",
+                coachTitle: "Interactive Broken Groove Coach:",
+                coachDefault: "Click '👣 Step' to see how number 3 stays empty on the feet and the Kick surprises on the 'e' of 3!",
+                coachStep0: "🦶 <strong>BEAT 1 (BOOM!):</strong> Right Foot steps firmly on the Kick to start the measure!",
+                coachStep2: "💥 <strong>BEAT 2 (KA!):</strong> Left Hand cracks the Snare!",
+                coachStep3Trap: "🪤 <strong>BEAT 3 TRAP (ONLY TSS!):</strong> Freeze your right foot! On number 3 only your Right Hand hits the Hi-Hat!",
+                coachStep3e: "🧩 <strong>SURPRISE ON 'e' OF 3 (BOOM!):</strong> Now! Your Right Foot jumps in on the 'e' of 3 right before the Snare!",
+                coachStep4: "💥 <strong>BEAT 4 (KA!):</strong> The Snare answers immediately after the surprise Kick ('BOOM - KA!')!",
+                coachStepHH: "👉 <strong>HI-HAT ('e'):</strong> Right Hand keeps the clock ticking!",
+                legendMain: "1! = On Beat 1", legendBroken: "3e! = Surprise on 'e' of 3",
+                instSnare: "SNARE", instKick: "KICK", instHihatC: "HI-HAT",
+                howRead: "HOW TO READ THIS SCORE",
+                rule1: "<strong class='text-fuchsia-400'>The Beat 3 Trap:</strong> In every lesson so far, the Kick played on number 3. Here, number <strong>3 is EMPTY on the Kick</strong>! On beat 3 only your Right Hand plays alone on the Hi-Hat (<strong>'tss'</strong>)!",
+                rule2: "<strong class='text-red-400'>The Surprise Kick on 'e' of 3:</strong> Right after your Right Hand hits 3, your Right Foot surprises on the <strong>'e' of 3</strong> (<strong>'BOOM!'</strong>) and pushes the music straight into the Snare on 4 (<strong>'KA!'</strong>)!",
+                rule3: "<strong class='text-yellow-400'>The Magic Sequence 'tss - BOOM - KA!':</strong> On beats 3, 'e' of 3, and 4 you play: <strong>Hi-Hat on 3 ('tss') ➔ Kick on 'e' ('BOOM!') ➔ Snare on 4 ('KA!')</strong>!",
+                vocalTitle: "SING THE RHYTHM:", vocalSub: "Notice the 'tss - BOOM!' on the second line right before the Snare!",
+                vocalText: "<span class='text-red-400'>BOOM</span> - tss, <span class='text-indigo-400'>KA!</span> - tss,<br><span class='text-yellow-300'>tss</span> - <span class='text-fuchsia-400'>BOOM!</span>, <span class='text-indigo-400'>KA!</span> - tss",
+                infoTitle: "Technical Infographic: How to Beat the Beat 3 Trap",
+                uploadInfoBtn: "Use Saved Image from Device",
+                resetInfoBtn: "Back to Multilingual Interactive Infographic",
+                svgP1Title: "1. THE 'TSS ➔ BOOM! ➔ KA!' SEQUENCE (3 ➔ 3e ➔ 4)",
+                svgP1S1: "1st \"tss\"", svgP1S1Sub: "🪤 Foot Still on 3!",
+                svgP1S2: "2nd \"BOOM!\"", svgP1S2Sub: "🧩 Foot on 'e' of 3!",
+                svgP1S3: "3rd \"KA!\"", svgP1S3Sub: "Left Hand on 4!",
+                svgP1BoxTitle: "Why is it called a 'Broken Groove'?",
+                svgP1BoxL1: "Because we 'break' the habit of stepping on number 3!",
+                svgP1BoxL2: "On number 3, your Right Hand hits the Hi-Hat ALONE.",
+                svgP1BoxL3: "Just a split-second later, your Right Foot steps on 'e' of 3,",
+                svgP1BoxL4: "launching into the Snare on 4: 'tss - BOOM - KA!'",
+                svgP2Title: "2. DON'T FALL INTO THE BEAT 3 TRAP!",
+                svgP2WrongTitle: "❌ SQUARE ROCK (On 3)", svgP2WrongSub: "Foot fell on 3 out of habit!",
+                svgP2RightTitle: "✅ BROKEN GROOVE (3e!)", svgP2RightSub: "1st Hand on 3, 2nd Foot on 'e'!",
+                svgP3Title: "3. HOW TO PRACTICE IN 2 EASY STAGES",
+                svgP3Step1: "STAGE 1 (SKELETON): Silence on 3!",
+                svgP3Step1Sub: "Count '3' out loud without playing and step on 'e'!",
+                svgP3Step2: "STAGE 2 (FULL KIT): Use the Hi-Hat on 3 as your guide!",
+                svgP3BottomText: "Once you master this beat, your feet are 100% independent!",
+                tipTitle: "Teacher's Tips",
+                tip1: "1. The Beat 3 Trap", tip1Desc: "Our brain loves stepping on strong numbers (1 and 3). Here you have to trick your brain: on number <strong>3</strong>, freeze your right foot! Let your Right Hand hit the Hi-Hat alone (<strong>'tss'</strong>) and only step on the <strong>'e'</strong>!",
+                tip2: "2. The 'BOOM ➔ KA!' Trampoline", tip2Desc: "Since the Kick enters late on the <strong>'e' of 3</strong>, it lands right next to the Snare on number <strong>4</strong>! Think of them as a quick Foot ➔ Hand combo: <strong>'BOOM - KA!'</strong> (`3e ➔ 4`).",
+                tip3: "3. Print on White A4 Paper", tip3Desc: "Click <strong>'🖨️ PRINT (A4)'</strong> at the top! Your worksheet prints with a 100% white background and crisp black text to save printer ink.",
+                aboutTitle: "Drummer's Chat: Famous Songs to Play!",
+                aboutDesc1: "The Birth of Swing & Funk Rock!", aboutDesc1Text: "When we take the Kick off number 3 and delay it to the <strong>'e' of 3</strong>, the beat stops marching like a robot and gets a super stylish 'pull'! It's the first big step toward playing Funk, Soul, Hip-Hop, and modern Rock.",
+                aboutDesc2: "3 Famous Songs with this Beat & BPM!", aboutDesc2Text: "• <strong>At 75 BPM (Soul / Warmup Button):</strong> You're playing the smooth groove of Soul classics like <em>'Ain't No Sunshine'</em> (Bill Withers)!<br>• <strong>At 92 BPM (Chili Peppers Button):</strong> You're playing at the exact speed of the broken groove in <em>'Give It Away'</em> (Red Hot Chili Peppers) and <em>'Boulevard of Broken Dreams'</em> (Green Day)!<br>• <strong>At 112 BPM (Crazy / Pop Button):</strong> You're playing the exact main beat of the worldwide mega-hit <em>'Crazy'</em> (Gnarls Barkley)!",
+                challengeTitle: "The Beat 3 Patience Challenge",
+                challengeText: "<strong>Mission 1:</strong> Start on <strong>Stage 1 (Skeleton)</strong> at <strong>75 BPM</strong>, count the numbers out loud, and let 3 pass in silence before stepping on 'e'.<br><br><strong>Mission 2:</strong> Switch to <strong>Stage 2 (Full Kit)</strong>, click <strong>92 BPM (Chili Peppers)</strong> or <strong>112 BPM (Crazy)</strong>, and play 8 measures in a row without stepping on number 3!",
+                footer: "© 2026 Olavo Galerani de Almeida. All rights reserved."
+            },
             es: {
-                backBtn: "MENÚ PRINCIPAL",
+                backBtn: "MENÚ",
+                printBtn: "IMPRIMIR (A4)",
                 backBtnBottom: "VOLVER AL MENÚ PRINCIPAL",
-                title: "Lección 9: Groove Roto", subtitle: "¡El bombo sorprende en la 'y' del 3!",
-                tempo: "Tiempo", play: "TOCAR", stop: "PARAR", speed: "Velocidad (BPM)", click: "Click",
-                slow: "Lento", med: "Medio", fast: "Rápido", iphone: "📱 Sonido iOS: Modo Silencio Off",
-                markers: "MARCADORES:", restore: "RESTAURAR CLASE", clear: "BORRAR",
-                instSnare: "CAJA", instKick: "BOMBO", instHihat: "HI-HAT",
+                title: "Lección 9: Groove Roto", subtitle: "¡El Bombo huye del 3 y sorprende en la letra 'e' del 3!",
+                tempo: "Tiempo", play: "TOCAR", stop: "PARAR", stepBtn: "Paso", speed: "Velocidad (BPM)", click: "Click",
+                slow: "Soul / Práctica", med: "Chili Peppers", fast: "Crazy / Pop", iphone: "📱 Sonido iOS: Modo Silencio Off",
+                stage1Btn: "Etapa 1: Esqueleto Roto (Solo Bombo y Caja)", stage2Btn: "Etapa 2: Groove Roto Completo (¡Con Hi-Hat!)",
+                restore: "RESTAURAR", clear: "BORRAR",
+                coachTitle: "Entrenador Interactivo de Groove Roto:",
+                coachDefault: "¡Haz clic en '👣 Paso' para ver cómo el número 3 queda vacío en los pies y el Bombo entra por sorpresa en la 'e' del 3!",
+                coachStep0: "🦶 <strong>TIEMPO 1 (¡PUM!):</strong> ¡El Pie Derecho pisa firme el Bombo para empezar el compás!",
+                coachStep2: "💥 <strong>TIEMPO 2 (¡TA!):</strong> ¡La Mano Izquierda golpea fuerte la Caja!",
+                coachStep3Trap: "🪤 <strong>TRAMPA DEL 3 (¡SOLO TSS!):</strong> ¡Congela el pie derecho! ¡En el número 3 solo la Mano Derecha toca el Hi-Hat!",
+                coachStep3e: "🧩 <strong>SORPRESA EN LA 'e' DEL 3 (¡PUM!):</strong> ¡Ahora sí! ¡El Pie Derecho entra por sorpresa en la 'e' del 3 antes de la Caja!",
+                coachStep4: "💥 <strong>TIEMPO 4 (¡TA!):</strong> ¡La Caja responde justo después del Bombo sorpresa ('¡PUM - TA!')!",
+                coachStepHH: "👉 <strong>HI-HAT ('e'):</strong> ¡La Mano Derecha mantiene el reloj en marcha!",
+                legendMain: "1! = En Tiempo 1", legendBroken: "3e! = Sorpresa en 'e' del 3",
+                instSnare: "CAJA", instKick: "BOMBO", instHihatC: "HI-HAT",
                 howRead: "CÓMO LEER ESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Línea Superior:</strong> El Hi-Hat continúa en <strong>todos</strong> los cuadrados.",
-                rule2: "<strong class='text-indigo-400'>Línea del Medio:</strong> La Caja marca con fuerza los números <strong>2</strong> y <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Línea Inferior:</strong> ¡El Bombo golpea en el 1, y hace una aparición sorpresa en la <strong>'y'</strong> después del 3!",
-                vocalTitle: "CANTA EL RITMO:", vocalSub: "¡La mejor manera de aprender es cantando antes de tocar!",
-                vocalText: "PUM-tss, TA-tss, tss-PUM, TA-tss",
+                rule1: "<strong class='text-fuchsia-400'>La Trampa del Número 3:</strong> En todas las clases hasta ahora, el Bombo tocaba en el número 3. ¡Aquí el número <strong>3 queda VACÍO en el Bombo</strong>! En el tiempo 3 solo tu Mano Derecha toca sola en el Hi-Hat (<strong>'tss'</strong>).",
+                rule2: "<strong class='text-red-400'>El Bombo Sorpresa en la 'e' del 3:</strong> Justo después de que la Mano Derecha golpee en el 3, ¡tu Pie Derecho entra por sorpresa en la letra <strong>'e' del 3</strong> (<strong>'¡PUM!'</strong>) y empuja la música directo a la Caja del 4 (<strong>'¡TA!'</strong>)!",
+                rule3: "<strong class='text-yellow-400'>La Secuencia Mágica 'tss - PUM - ¡TA!':</strong> En los tiempos 3, 'e' del 3 y 4 haces: <strong>Hi-Hat en 3 ('tss') ➔ Bombo en 'e' ('¡PUM!') ➔ Caja en 4 ('¡TA!')</strong>!",
+                vocalTitle: "CANTA EL RITMO:", vocalSub: "¡Fíjate en el 'tss - ¡PUM!' en la segunda línea antes de la Caja!",
+                vocalText: "<span class='text-red-400'>PUM</span> - tss, <span class='text-indigo-400'>¡TA!</span> - tss,<br><span class='text-yellow-300'>tss</span> - <span class='text-fuchsia-400'>¡PUM!</span>, <span class='text-indigo-400'>¡TA!</span> - tss",
+                infoTitle: "Infografía Técnica: Cómo Vencer la Trampa del Tiempo 3",
+                uploadInfoBtn: "Usar Imagen Guardada",
+                resetInfoBtn: "Volver a la Infografía Interactiva",
+                svgP1Title: "1. LA SECUENCIA 'TSS ➔ ¡PUM! ➔ ¡TA!' (3 ➔ 3e ➔ 4)",
+                svgP1S1: "1º \"tss\"", svgP1S1Sub: "🪤 ¡Pie Quieto en 3!",
+                svgP1S2: "2º \"¡PUM!\"", svgP1S2Sub: "🧩 ¡Pie en 'e' del 3!",
+                svgP1S3: "3º \"¡TA!\"", svgP1S3Sub: "¡Mano Izq. en 4!",
+                svgP1BoxTitle: "¿Por qué se llama 'Groove Roto'?",
+                svgP1BoxL1: "¡Porque 'rompemos' el hábito de pisar en el número 3!",
+                svgP1BoxL2: "En el número 3, la Mano Derecha golpea SOLA el Hi-Hat.",
+                svgP1BoxL3: "Solo un instante después el Pie Derecho pisa en la 'e' del 3,",
+                svgP1BoxL4: "lanzando la música hacia la Caja del 4: 'tss - ¡PUM - TA!'",
+                svgP2Title: "2. ¡NO CAIGAS EN LA TRAMPA DEL NÚMERO 3!",
+                svgP2WrongTitle: "❌ ROCK CUADRADO (En 3)", svgP2WrongSub: "¡El pie cayó en el 3 por hábito!",
+                svgP2RightTitle: "✅ GROOVE ROTO (3e!)", svgP2RightSub: "¡1º Mano en 3, 2º Pie en 'e'!",
+                svgP3Title: "3. CÓMO ENTRENAR EN 2 ETAPAS FÁCILES",
+                svgP3Step1: "ETAPA 1 (ESQUELETO): ¡Silencio en el 3!",
+                svgP3Step1Sub: "¡Cuenta '3' en voz alta sin tocar nada y pisa en la 'e'!",
+                svgP3Step2: "ETAPA 2 (COMPLETO): ¡Usa el Hi-Hat del 3 como guía!",
+                svgP3BottomText: "¡Cuando domines este ritmo, tus pies serán 100% independientes!",
                 tipTitle: "Consejos del Profesor",
-                tip1: "La Trampa del Tiempo 3", tip1Desc: "Nuestro cerebro siempre quiere que el bombo golpee junto con el número (en el tiempo fuerte). ¡El mayor desafío aquí es <strong>no golpear</strong> el bombo en el número 3! Solo golpeas la mano derecha (hi-hat) en el 3, y un instante después, el pie derecho pisa.",
-                tip2: "El Secreto del Pie Izquierdo", tip2Desc: "Hasta ahora nos hemos centrado en las manos y el pie derecho, pero recuerda: para que el Hi-Hat haga este sonido corto de 'Tss', ¡tu <strong>pie izquierdo</strong> tiene que estar presionando el pedal del hi-hat hacia abajo todo el tiempo, manteniendo los platos cerrados!",
-                aboutTitle: "Sobre esta Clase",
-                aboutDesc1: "¿Qué es el Groove Roto?", aboutDesc1Text: "Lo llamamos 'roto' porque rompemos la expectativa del oyente. Cuando sacamos el bombo del número 3 y lo ponemos en la letra 'y', la música gana un 'arrastre' o un 'tirón' muy grooveado.",
-                aboutDesc2: "Coordinación Avanzada", aboutDesc2Text: "Esta lección es un hito. Si puedes despegar tu pie derecho del ritmo principal de tu mano derecha, tu coordinación motora ha alcanzado un nuevo nivel. ¡Aquí es donde se forjan los verdaderos bateristas!",
-                challengeTitle: "El Desafío de la Paciencia",
-                challengeText: "Ajusta el simulador en <strong>70 BPM (Medio)</strong>. El desafío es controlar la ansiedad de tu pie derecho. ¡Espera a que la mano derecha golpee sola en el 3, y solo entonces pisa! Intenta hacer 8 compases sin caer en la 'trampa'.",
+                tip1: "1. La Trampa del Tiempo 3", tip1Desc: "A nuestro cerebro le encanta pisar en los números fuertes (1 y 3). Aquí tienes que engañar al cerebro: ¡en el número <strong>3</strong>, congela el pie derecho! Deja que la Mano Derecha golpee sola el Hi-Hat (<strong>'tss'</strong>) y solo después pisa en la <strong>'e'</strong>.",
+                tip2: "2. El Trampolín '¡PUM ➔ TA!'", tip2Desc: "Como el Bombo entra tarde en la letra <strong>'e' del 3</strong>, ¡queda pegadito a la Caja del número <strong>4</strong>! Piensa en ellos como un dúo rápido Pie ➔ Mano: <strong>'¡PUM - TA!'</strong> (`3e ➔ 4`).",
+                tip3: "3. Imprime en Fondo Blanco A4", tip3Desc: "¡Haz clic en <strong>'🖨️ IMPRIMIR (A4)'</strong> arriba! Tu hoja se imprime con fondo 100% blanco y letras negras para ahorrar tinta.",
+                aboutTitle: "Charla de Baterista: ¿Qué Canciones Tocar?",
+                aboutDesc1: "¡El Nacimiento del Swing y el Funk Rock!", aboutDesc1Text: "Cuando quitamos el Bombo del número 3 y lo retrasamos a la letra <strong>'e' del 3</strong>, ¡el ritmo deja de marchar como un robot y gana un 'tirón' con muchísimo estilo!",
+                aboutDesc2: "¡3 Canciones Famosas con este Ritmo y BPM!", aboutDesc2Text: "• <strong>A 75 BPM (Botón Soul / Práctica):</strong> ¡Tocas el balanceo suave de clásicos Soul como <em>'Ain't No Sunshine'</em> (Bill Withers)!<br>• <strong>A 92 BPM (Botón Chili Peppers):</strong> ¡Tocas a la velocidad exacta del groove roto de <em>'Give It Away'</em> (Red Hot Chili Peppers) y de <em>'Boulevard of Broken Dreams'</em> (Green Day)!<br>• <strong>A 112 BPM (Botón Crazy / Pop):</strong> ¡Tocas exactamente el ritmo principal del gran éxito mundial <em>'Crazy'</em> (Gnarls Barkley)!",
+                challengeTitle: "El Desafío de la Paciencia en el 3",
+                challengeText: "<strong>Misión 1:</strong> Empieza en la <strong>Etapa 1 (Esqueleto)</strong> a <strong>75 BPM</strong>, cuenta los números en voz alta y espera a que pase el 3 antes de pisar en la 'e'.<br><br><strong>Misión 2:</strong> Cambia a la <strong>Etapa 2 (Completo)</strong>, pon <strong>92 BPM (Chili Peppers)</strong> o <strong>112 BPM (Crazy)</strong> y toca 8 compases seguidos sin pisar en el 3!",
                 footer: "© 2026 Olavo Galerani de Almeida. Todos los derechos reservados."
             },
             it: {
-                backBtn: "MENU PRINCIPALE",
+                backBtn: "MENU",
+                printBtn: "STAMPA (A4)",
                 backBtnBottom: "TORNA AL MENU PRINCIPALE",
-                title: "Lezione 9: Groove Spezzato", subtitle: "La cassa sorprende sulla 'e' del 3!",
-                tempo: "Tempo", play: "SUONA", stop: "FERMA", speed: "Velocità (BPM)", click: "Click",
-                slow: "Lento", med: "Medio", fast: "Veloce", iphone: "📱 Audio iOS: Disattiva Silenzioso",
-                markers: "INDICATORI DI TEMPO:", restore: "RIPRISTINA LEZIONE", clear: "CANCELLA",
-                instSnare: "RULLANTE", instKick: "CASSA", instHihat: "CHARLESTON",
+                title: "Lezione 9: Groove Spezzato", subtitle: "La Cassa fugge dal 3 e sorprende sulla 'e' del 3!",
+                tempo: "Tempo", play: "SUONA", stop: "FERMA", stepBtn: "Passo", speed: "Velocità (BPM)", click: "Click",
+                slow: "Soul / Studio", med: "Chili Peppers", fast: "Crazy / Pop", iphone: "📱 Audio iOS: Disattiva Silenzioso",
+                stage1Btn: "Fase 1: Scheletro Spezzato (Solo Cassa e Rullante)", stage2Btn: "Fase 2: Groove Spezzato Completo (Col Charleston!)",
+                restore: "RIPRISTINA", clear: "CANCELLA",
+                coachTitle: "Allenatore Interattivo di Groove Spezzato:",
+                coachDefault: "Clicca su '👣 Passo' per vedere come il numero 3 resta vuoto nei piedi e la Cassa entra a sorpresa sulla 'e' del 3!",
+                coachStep0: "🦶 <strong>TEMPO 1 (TUM!):</strong> Il Piede Destro spinge deciso sulla Cassa per iniziare la battuta!",
+                coachStep2: "💥 <strong>TEMPO 2 (TA!):</strong> La Mano Sinistra colpisce forte il Rullante!",
+                coachStep3Trap: "🪤 <strong>TRAPPOLA DEL 3 (SOLO TSS!):</strong> Congela il piede destro! Sul numero 3 solo la Mano Destra suona il Charleston!",
+                coachStep3e: "🧩 <strong>SORPRESA SULLA 'e' DEL 3 (TUM!):</strong> Ora sì! Il Piede Destro entra a sorpresa sulla 'e' del 3 prima del Rullante!",
+                coachStep4: "💥 <strong>TEMPO 4 (TA!):</strong> Il Rullante risponde subito dopo la Cassa a sorpresa ('TUM - TA!')!",
+                coachStepHH: "👉 <strong>CHARLESTON ('e'):</strong> La Mano Destra mantiene l'orologio attivo!",
+                legendMain: "1! = Sul Tempo 1", legendBroken: "3e! = Sorpresa sulla 'e' del 3",
+                instSnare: "RULLANTE", instKick: "CASSA", instHihatC: "CHARLESTON",
                 howRead: "COME LEGGERE QUESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Linea Superiore:</strong> Il Charleston continua su <strong>tutti</strong> i quadrati.",
-                rule2: "<strong class='text-indigo-400'>Linea Centrale:</strong> Il Rullante colpisce forte sui numeri <strong>2</strong> e <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Linea Inferiore:</strong> La Cassa suona sull'1, e fa un'apparizione a sorpresa sulla <strong>'e'</strong> subito dopo il 3!",
-                vocalTitle: "CANTA IL RITMO:", vocalSub: "Il modo migliore per imparare è cantare prima di suonare!",
-                vocalText: "TUM-tss, TA-tss, tss-TUM, TA-tss",
+                rule1: "<strong class='text-fuchsia-400'>La Trappola del Numero 3:</strong> In tutte le lezioni finora, la Cassa suonava sul numero 3. Qui il numero <strong>3 resta VUOTO sulla Cassa</strong>! Sul tempo 3 solo la Mano Destra suona da sola sul Charleston (<strong>'tss'</strong>)!",
+                rule2: "<strong class='text-red-400'>La Cassa a Sorpresa sulla 'e' del 3:</strong> Subito dopo che la Mano Destra colpisce il 3, il Piede Destro entra a sorpresa sulla lettera <strong>'e' del 3</strong> (<strong>'TUM!'</strong>) e spinge la musica dritta verso il Rullante del 4 (<strong>'TA!'</strong>)!",
+                rule3: "<strong class='text-yellow-400'>La Sequenza Magica 'tss - TUM - TA!':</strong> Sui tempi 3, 'e' del 3 e 4 fai: <strong>Charleston sul 3 ('tss') ➔ Cassa sulla 'e' ('TUM!') ➔ Rullante sul 4 ('TA!')</strong>!",
+                vocalTitle: "CANTA IL RITMO:", vocalSub: "Nota il 'tss - TUM!' nella seconda riga prima del Rullante!",
+                vocalText: "<span class='text-red-400'>TUM</span> - tss, <span class='text-indigo-400'>TA!</span> - tss,<br><span class='text-yellow-300'>tss</span> - <span class='text-fuchsia-400'>TUM!</span>, <span class='text-indigo-400'>TA!</span> - tss",
+                infoTitle: "Infografica Tecnica: Come Vincere la Trappola del Tempo 3",
+                uploadInfoBtn: "Usa Immagine Salvata",
+                resetInfoBtn: "Torna all'Infografica Interattiva",
+                svgP1Title: "1. LA SEQUENZA 'TSS ➔ TUM! ➔ TA!' (3 ➔ 3e ➔ 4)",
+                svgP1S1: "1º \"tss\"", svgP1S1Sub: "🪤 Piede Fermo sul 3!",
+                svgP1S2: "2º \"TUM!\"", svgP1S2Sub: "🧩 Piede su 'e' del 3!",
+                svgP1S3: "3º \"TA!\"", svgP1S3Sub: "Mano Sin. sul 4!",
+                svgP1BoxTitle: "Perché si chiama 'Groove Spezzato'?",
+                svgP1BoxL1: "Perché 'spezziamo' l'abitudine di premere sul numero 3!",
+                svgP1BoxL2: "Sul numero 3, la Mano Destra colpisce DA SOLA il Charleston.",
+                svgP1BoxL3: "Solo un istante dopo il Piede Destro preme sulla 'e' del 3,",
+                svgP1BoxL4: "lanciando la musica verso il Rullante del 4: 'tss - TUM - TA!'",
+                svgP2Title: "2. NON CADERE NELLA TRAPPOLA DEL NUMERO 3!",
+                svgP2WrongTitle: "❌ ROCK QUADRATO (Sul 3)", svgP2WrongSub: "Il piede è caduto sul 3 per abitudine!",
+                svgP2RightTitle: "✅ GROOVE SPEZZATO (3e!)", svgP2RightSub: "1º Mano sul 3, 2º Piede su 'e'!",
+                svgP3Title: "3. COME ALLENARSI IN 2 FASI FACILI",
+                svgP3Step1: "FASE 1 (SCHELETRO): Silenzio sul 3!",
+                svgP3Step1Sub: "Conta '3' ad alta voce senza suonare e premi sulla 'e'!",
+                svgP3Step2: "FASE 2 (COMPLETO): Usa il Charleston del 3 come guida!",
+                svgP3BottomText: "Quando padroneggi questo ritmo, i tuoi piedi sono indipendenti al 100%!",
                 tipTitle: "I Consigli del Maestro",
-                tip1: "La Trappola del Tempo 3", tip1Desc: "Il nostro cervello vuole sempre che la cassa suoni insieme al numero (sul tempo forte). La sfida più grande qui è <strong>non colpire</strong> la cassa sul numero 3! Colpisci solo la mano destra (charleston) sul 3, e solo un istante dopo, il piede destro spinge.",
-                tip2: "Il Segreto del Piede Sinistro", tip2Desc: "Finora ci siamo concentrati sulle mani e sul piede destro, ma ricorda: per far sì che il Charleston emetta questo suono corto 'Tss', il tuo <strong>piede sinistro</strong> deve premere il pedale del charleston verso il basso per tutto il tempo, tenendo i piatti chiusi!",
-                aboutTitle: "Info su questa Lezione",
-                aboutDesc1: "Cos'è il Groove Spezzato?", aboutDesc1Text: "Lo chiamiamo 'spezzato' perché rompiamo l'aspettativa dell'ascoltatore. Quando togliamo la cassa dal numero 3 e la mettiamo sulla lettera 'e', la musica acquisisce un 'tiro' molto groove.",
-                aboutDesc2: "Coordinazione Avanzata", aboutDesc2Text: "Questa lezione è una pietra miliare. Se riesci a staccare il piede destro dal battito principale della mano destra, la tua coordinazione motoria ha raggiunto un nuovo livello. È qui che si formano i veri batteristi!",
-                challengeTitle: "La Sfida della Pazienza",
-                challengeText: "Imposta il simulatore su <strong>70 BPM (Medio)</strong>. La sfida è controllare l'ansia del tuo piede destro. Aspetta che la mano destra colpisca da sola sul 3, e solo allora spingi! Prova a fare 8 misure senza cadere nella 'trappola'.",
+                tip1: "1. La Trappola del Tempo 3", tip1Desc: "Il nostro cervello adora battere il piede sui numeri forti (1 e 3). Qui devi ingannare il cervello: sul numero <strong>3</strong>, congela il piede destro! Lascia che la Mano Destra colpisca da sola il Charleston (<strong>'tss'</strong>) e solo dopo premi sulla <strong>'e'</strong>!",
+                tip2: "2. Il Trampolino 'TUM ➔ TA!'", tip2Desc: "Poiché la Cassa entra in ritardo sulla lettera <strong>'e' del 3</strong>, cade vicinissima al Rullante del numero <strong>4</strong>! Pensali come una coppia rapida Piede ➔ Mano: <strong>'TUM - TA!'</strong> (`3e ➔ 4`).",
+                tip3: "3. Stampa su Sfondo Bianco A4", tip3Desc: "Clicca su <strong>'🖨️ STAMPA (A4)'</strong> in alto! La scheda viene stampata con sfondo 100% bianco e testi neri per risparmiare inchiostro.",
+                aboutTitle: "Chiacchierata da Batterista: Quali Canzoni Suonare?",
+                aboutDesc1: "La Nascita dello Swing e del Funk Rock!", aboutDesc1Text: "Quando togliamo la Cassa dal numero 3 e la ritardiamo sulla lettera <strong>'e' del 3</strong>, il ritmo smette di marciare dritto come un robot e acquista un 'tiro' pieno di stile!",
+                aboutDesc2: "3 Canzoni Famose con questo Ritmo e BPM!", aboutDesc2Text: "• <strong>A 75 BPM (Pulsante Soul / Studio):</strong> Suoni il morbido groove di classici Soul come <em>'Ain't No Sunshine'</em> (Bill Withers)!<br>• <strong>A 92 BPM (Pulsante Chili Peppers):</strong> Suoni alla velocità esatta del groove spezzato di <em>'Give It Away'</em> (Red Hot Chili Peppers) e di <em>'Boulevard of Broken Dreams'</em> (Green Day)!<br>• <strong>A 112 BPM (Pulsante Crazy / Pop):</strong> Suoni esattamente il ritmo principale della super hit mondiale <em>'Crazy'</em> (Gnarls Barkley)!",
+                challengeTitle: "La Sfida della Pazienza sul 3",
+                challengeText: "<strong>Missione 1:</strong> Inizia nella <strong>Fase 1 (Scheletro)</strong> a <strong>75 BPM</strong>, conta i numeri ad alta voce e lascia passare il 3 in silenzio prima di premere sulla 'e'.<br><br><strong>Missione 2:</strong> Passa alla <strong>Fase 2 (Completo)</strong>, imposta <strong>92 BPM (Chili Peppers)</strong> o <strong>112 BPM (Crazy)</strong> e suona 8 battute di fila senza premere sul numero 3!",
                 footer: "© 2026 Olavo Galerani de Almeida. Tutti i diritti riservati."
             },
             de: {
-                backBtn: "HAUPTMENÜ",
+                backBtn: "MENÜ",
+                printBtn: "DRUCKEN (A4)",
                 backBtnBottom: "ZURÜCK ZUM HAUPTMENÜ",
-                title: "Lektion 9: Broken Groove", subtitle: "Die Bassdrum überrascht auf 'und' von 3!",
-                tempo: "Takt", play: "SPIELEN", stop: "STOPP", speed: "Tempo (BPM)", click: "Klick",
-                slow: "Langsam", med: "Mittel", fast: "Schnell", iphone: "📱 iOS Ton: Stummmodus aus",
-                markers: "TAKTMARKIERUNGEN:", restore: "LEKTION LADEN", clear: "LÖSCHEN",
-                instSnare: "SNARE", instKick: "BASSDRUM", instHihat: "HI-HAT",
+                title: "Lektion 9: Broken Groove", subtitle: "Die Bassdrum lässt die 3 aus und überrascht auf dem 'e' von 3!",
+                tempo: "Takt", play: "SPIELEN", stop: "STOPP", stepBtn: "Schritt", speed: "Tempo (BPM)", click: "Klick",
+                slow: "Soul / Übung", med: "Chili Peppers", fast: "Crazy / Pop", iphone: "📱 iOS Ton: Stummmodus aus",
+                stage1Btn: "Stufe 1: Broken-Skelett (Nur Bassdrum & Snare)", stage2Btn: "Stufe 2: Voller Broken Groove (Mit Hi-Hat!)",
+                restore: "WIEDERHERSTELLEN", clear: "LÖSCHEN",
+                coachTitle: "Interaktiver Broken-Groove-Trainer:",
+                coachDefault: "Klicke auf '👣 Schritt', um zu sehen, wie Zahl 3 im Fuß leer bleibt und der Kick auf 'e' von 3 überrascht!",
+                coachStep0: "🦶 <strong>SCHLAG 1 (BUM!):</strong> Der Rechte Fuß tritt fest die Bassdrum zum Taktbeginn!",
+                coachStep2: "💥 <strong>SCHLAG 2 (PA!):</strong> Die Linke Hand knallt auf die Snare!",
+                coachStep3Trap: "🪤 <strong>SCHLAG-3-FALLE (NUR TSS!):</strong> Friere deinen rechten Fuß ein! Auf Zahl 3 spielt nur die Rechte Hand auf der Hi-Hat!",
+                coachStep3e: "🧩 <strong>ÜBERRASCHUNG AUF 'e' VON 3 (BUM!):</strong> Jetzt! Der Rechte Fuß tritt überraschend auf das 'e' von 3 direkt vor der Snare!",
+                coachStep4: "💥 <strong>SCHLAG 4 (PA!):</strong> Die Snare antwortet sofort nach dem Überraschungs-Kick ('BUM - PA!')!",
+                coachStepHH: "👉 <strong>HI-HAT ('e'):</strong> Die Rechte Hand hält die Uhr am Ticken!",
+                legendMain: "1! = Auf Schlag 1", legendBroken: "3e! = Überraschung auf 'e' von 3",
+                instSnare: "SNARE", instKick: "BASSDRUM", instHihatC: "HI-HAT",
                 howRead: "WIE MAN DIESE PARTITUR LIEST",
-                rule1: "<strong class='text-yellow-400'>Obere Zeile:</strong> Die Hi-Hat spielt weiterhin auf <strong>allen</strong> Quadraten.",
-                rule2: "<strong class='text-indigo-400'>Mittlere Zeile:</strong> Die Snare schlägt hart auf die Zahlen <strong>2</strong> und <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Untere Zeile:</strong> Die Bassdrum schlägt auf 1, und macht einen Überraschungsauftritt auf dem <strong>'und'</strong> direkt nach der 3!",
-                vocalTitle: "SINGE DEN RHYTHMUS:", vocalSub: "Der beste Weg zu lernen ist, vor dem Spielen zu singen!",
-                vocalText: "BUM-tss, PA-tss, tss-BUM, PA-tss",
+                rule1: "<strong class='text-fuchsia-400'>Die Schlag-3-Falle:</strong> In allen bisherigen Lektionen spielte die Bassdrum auf Zahl 3. Hier bleibt die <strong>3 in der Bassdrum LEER</strong>! Auf Schlag 3 spielt nur deine Rechte Hand alleine auf der Hi-Hat (<strong>'tss'</strong>)!",
+                rule2: "<strong class='text-red-400'>Der Überraschungs-Kick auf 'e' von 3:</strong> Direkt nachdem die Rechte Hand auf 3 schlägt, tritt dein Rechter Fuß überraschend auf das <strong>'e' von 3</strong> (<strong>'BUM!'</strong>) und schiebt die Musik direkt in die Snare auf 4 (<strong>'PA!'</strong>)!",
+                rule3: "<strong class='text-yellow-400'>Die magische Folge 'tss - BUM - PA!':</strong> Auf Schlag 3, 'e' von 3 und 4 spielst du: <strong>Hi-Hat auf 3 ('tss') ➔ Bassdrum auf 'e' ('BUM!') ➔ Snare auf 4 ('PA!')</strong>!",
+                vocalTitle: "SINGE DEN RHYTHMUS:", vocalSub: "Achte auf das 'tss - BUM!' in der zweiten Zeile vor der Snare!",
+                vocalText: "<span class='text-red-400'>BUM</span> - tss, <span class='text-indigo-400'>PA!</span> - tss,<br><span class='text-yellow-300'>tss</span> - <span class='text-fuchsia-400'>BUM!</span>, <span class='text-indigo-400'>PA!</span> - tss",
+                infoTitle: "Technische Infografik: Wie man die Schlag-3-Falle meistert",
+                uploadInfoBtn: "Gespeichertes Bild verwenden",
+                resetInfoBtn: "Zurück zur interaktiven Infografik",
+                svgP1Title: "1. DIE FOLGE 'TSS ➔ BUM! ➔ PA!' (3 ➔ 3e ➔ 4)",
+                svgP1S1: "1. \"tss\"", svgP1S1Sub: "🪤 Fuß ruhig auf 3!",
+                svgP1S2: "2. \"BUM!\"", svgP1S2Sub: "🧩 Fuß auf 'e' von 3!",
+                svgP1S3: "3. \"PA!\"", svgP1S3Sub: "Linke Hand auf 4!",
+                svgP1BoxTitle: "Warum heißt es 'Broken Groove'?",
+                svgP1BoxL1: "Weil wir die Gewohnheit 'brechen', auf die Zahl 3 zu treten!",
+                svgP1BoxL2: "Auf Zahl 3 schlägt die Rechte Hand ALLEINE die Hi-Hat.",
+                svgP1BoxL3: "Erst einen Bruchteil später tritt der Rechte Fuß auf 'e' von 3",
+                svgP1BoxL4: "und katapultiert dich in die Snare auf 4: 'tss - BUM - PA!'",
+                svgP2Title: "2. TAPP NICHT IN DIE SCHLAG-3-FALLE!",
+                svgP2WrongTitle: "❌ GERADER ROCK (Auf 3)", svgP2WrongSub: "Fuß trat aus Gewohnheit auf 3!",
+                svgP2RightTitle: "✅ BROKEN GROOVE (3e!)", svgP2RightSub: "1. Hand auf 3, 2. Fuß auf 'e'!",
+                svgP3Title: "3. IN 2 EINFACHEN STUFEN TRAINIEREN",
+                svgP3Step1: "STUFE 1 (SKELETT): Stille auf der 3!",
+                svgP3Step1Sub: "Zähle laut '3' ohne zu spielen und tritt erst auf das 'e'!",
+                svgP3Step2: "STUFE 2 (VOLLES KIT): Nutze die Hi-Hat auf 3 als Wegweiser!",
+                svgP3BottomText: "Wenn du diesen Beat beherrschst, sind deine Füße 100% unabhängig!",
                 tipTitle: "Tipps vom Lehrer",
-                tip1: "Die Schlag 3 Falle", tip1Desc: "Unser Gehirn will immer, dass die Bassdrum mit der Zahl (auf dem Downbeat) schlägt. Die größte Herausforderung hier ist, die Bassdrum <strong>nicht</strong> auf der Zahl 3 zu schlagen! Du schlägst nur die rechte Hand (Hi-Hat) auf der 3, und erst einen Moment später tritt der rechte Fuß.",
-                tip2: "Das Geheimnis des linken Fußes", tip2Desc: "Bisher haben wir uns auf die Hände und den rechten Fuß konzentriert, aber denken Sie daran: Damit die Hi-Hat diesen kurzen 'Tss'-Sound macht, muss Ihr <strong>linker Fuß</strong> das Hi-Hat-Pedal die ganze Zeit nach unten drücken und die Becken geschlossen halten!",
-                aboutTitle: "Über diese Lektion",
-                aboutDesc1: "Was ist ein Broken Groove?", aboutDesc1Text: "Wir nennen ihn 'gebrochen', weil wir die Erwartung des Zuhörers brechen. Wenn wir die Bassdrum von der Zahl 3 wegnehmen und sie auf den Buchstaben 'und' setzen, bekommt die Musik einen sehr groovigen 'Zug'.",
-                aboutDesc2: "Fortgeschrittene Koordination", aboutDesc2Text: "Diese Lektion ist ein Meilenstein. Wenn du deinen rechten Fuß vom Hauptschlag deiner rechten Hand trennen kannst, hat deine motorische Koordination ein neues Level erreicht. Hier werden wahre Schlagzeuger geschmiedet!",
-                challengeTitle: "Die Gedulds-Herausforderung",
-                challengeText: "Stelle den Simulator auf <strong>70 BPM (Mittel)</strong>. Die Herausforderung besteht darin, die Angst deines rechten Fußes zu kontrollieren. Warte, bis die rechte Hand auf 3 alleine schlägt, und tritt erst dann! Versuche 8 Takte zu machen, ohne in die 'Falle' zu tappen.",
+                tip1: "1. Die Schlag-3-Falle", tip1Desc: "Unser Gehirn tritt gerne auf starke Zahlen (1 und 3). Hier musst du dein Gehirn austricksen: Friere auf Zahl <strong>3</strong> deinen rechten Fuß ein! Lass die Rechte Hand alleine die Hi-Hat schlagen (<strong>'tss'</strong>) und tritt erst auf dem <strong>'e'</strong>!",
+                tip2: "2. Das 'BUM ➔ PA!' Sprungbrett", tip2Desc: "Da die Bassdrum spät auf dem <strong>'e' von 3</strong> reinkommt, liegt sie direkt vor der Snare auf Zahl <strong>4</strong>! Denke an ein schnelles Fuß ➔ Hand Duo: <strong>'BUM - PA!'</strong> (`3e ➔ 4`).",
+                tip3: "3. Auf weißem A4-Papier drucken", tip3Desc: "Klicke oben auf <strong>'🖨️ DRUCKEN (A4)'</strong>! Dein Arbeitsblatt wird mit 100% weißem Hintergrund und schwarzen Linien tintensparend gedruckt.",
+                aboutTitle: "Schlagzeuger-Chat: Berühmte Songs zum Mitspielen!",
+                aboutDesc1: "Die Geburt von Swing & Funk Rock!", aboutDesc1Text: "Wenn wir die Bassdrum von der 3 wegnehmen und auf das <strong>'e' von 3</strong> verschieben, marschiert der Beat nicht mehr wie ein Roboter, sondern bekommt einen lässigen 'Zug'!",
+                aboutDesc2: "3 Berühmte Songs mit diesem Beat & BPM!", aboutDesc2Text: "• <strong>Bei 75 BPM (Soul / Übungs-Button):</strong> Du spielst den sanften Groove von Soul-Klassikern wie <em>'Ain't No Sunshine'</em> (Bill Withers)!<br>• <strong>Bei 92 BPM (Chili Peppers-Button):</strong> Du spielst genau im Tempo des Broken Grooves von <em>'Give It Away'</em> (Red Hot Chili Peppers) und <em>'Boulevard of Broken Dreams'</em> (Green Day)!<br>• <strong>Bei 112 BPM (Crazy / Pop-Button):</strong> Du spielst genau den Hauptbeat des Welthits <em>'Crazy'</em> (Gnarls Barkley)!",
+                challengeTitle: "Die Gedulds-Herausforderung auf der 3",
+                challengeText: "<strong>Mission 1:</strong> Starte auf <strong>Stufe 1 (Skelett)</strong> bei <strong>75 BPM</strong>, zähle laut mit und lass die 3 still verstreichen, bevor du auf 'e' trittst.<br><br><strong>Mission 2:</strong> Wechsle zu <strong>Stufe 2 (Volles Kit)</strong>, klicke auf <strong>92 BPM (Chili Peppers)</strong> oder <strong>112 BPM (Crazy)</strong> und spiele 8 Takte am Stück, ohne auf die 3 zu treten!",
                 footer: "© 2026 Olavo Galerani de Almeida. Alle Rechte vorbehalten."
             }
         };
@@ -650,7 +1276,6 @@
         function setLanguage(lang) {
             currentLang = lang;
             
-            // Highlight active flag
             document.querySelectorAll('[id^="lang-"]').forEach(btn => {
                 btn.className = "lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center";
             });
@@ -662,16 +1287,21 @@
             const t = translations[lang];
             if(!t) return;
             
-            // Safe innerText assignments
             const safeSetText = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
             const safeSetHTML = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
 
+            const labels = getHandLabels();
+            safeSetText('broken-tag-trap', labels.trapTag);
+            safeSetText('broken-tag-hit', labels.hitTag);
+
             safeSetHTML('t-backBtn', t.backBtn);
+            safeSetText('t-printBtn', t.printBtn);
             safeSetText('t-backBtnBottom', t.backBtnBottom); 
             safeSetText('t-title', t.title);
             safeSetHTML('t-subtitle', `<span>🧩</span> ` + t.subtitle);
             safeSetText('t-tempo', t.tempo);
             safeSetText('t-play', isPlaying ? t.stop : t.play);
+            safeSetText('t-stepBtn', t.stepBtn);
             safeSetText('t-speed', t.speed);
             safeSetText('t-slow', t.slow);
             safeSetText('t-med', t.med);
@@ -679,15 +1309,21 @@
             safeSetText('t-iphone', t.iphone);
             safeSetText('t-click', t.click);
             
-            safeSetText('t-markers', t.markers);
+            safeSetText('t-stage1Btn', t.stage1Btn);
+            safeSetText('t-stage2Btn', t.stage2Btn);
             safeSetText('t-restore', t.restore);
             safeSetText('t-clear', t.clear);
             
-            safeSetText('t-instHihat', t.instHihat);
+            safeSetText('t-coachTitle', t.coachTitle);
+            safeSetHTML('coach-message', t.coachDefault);
+            safeSetText('t-legendMain', t.legendMain);
+            safeSetText('t-legendBroken', t.legendBroken);
+
+            safeSetText('t-instHihatC', t.instHihatC);
             safeSetText('t-instSnare', t.instSnare);
             safeSetText('t-instKick', t.instKick);
             
-            safeSetHTML('t-howRead', `<span>💡</span> ` + t.howRead);
+            safeSetText('t-howRead', t.howRead);
             safeSetHTML('t-rule1', t.rule1);
             safeSetHTML('t-rule2', t.rule2);
             safeSetHTML('t-rule3', t.rule3);
@@ -696,22 +1332,53 @@
             safeSetText('t-vocalSub', t.vocalSub);
             safeSetHTML('t-vocalText', t.vocalText);
 
-            safeSetHTML('t-tipTitle', `<span>👨‍🏫</span> ` + (t.tipTitle.replace(/^[^\s]+ /, '') || t.tipTitle));
+            // Traduzir o Infográfico Vetorial Embutido
+            safeSetText('t-infoTitle', t.infoTitle);
+            safeSetText('t-uploadInfoBtn', t.uploadInfoBtn);
+            safeSetText('t-resetInfoBtn', t.resetInfoBtn);
+            safeSetText('svg-p1-title', t.svgP1Title);
+            safeSetText('svg-p1-s1', t.svgP1S1);
+            safeSetText('svg-p1-s1Sub', t.svgP1S1Sub);
+            safeSetText('svg-p1-s2', t.svgP1S2);
+            safeSetText('svg-p1-s2Sub', t.svgP1S2Sub);
+            safeSetText('svg-p1-s3', t.svgP1S3);
+            safeSetText('svg-p1-s3Sub', t.svgP1S3Sub);
+            safeSetText('svg-p1-boxTitle', t.svgP1BoxTitle);
+            safeSetText('svg-p1-boxL1', t.svgP1BoxL1);
+            safeSetText('svg-p1-boxL2', t.svgP1BoxL2);
+            safeSetText('svg-p1-boxL3', t.svgP1BoxL3);
+            safeSetText('svg-p1-boxL4', t.svgP1BoxL4);
+            safeSetText('svg-p2-title', t.svgP2Title);
+            safeSetText('svg-p2-wrongTitle', t.svgP2WrongTitle);
+            safeSetText('svg-p2-wrongSub', t.svgP2WrongSub);
+            safeSetText('svg-p2-rightTitle', t.svgP2RightTitle);
+            safeSetText('svg-p2-rightSub', t.svgP2RightSub);
+            safeSetText('svg-p3-title', t.svgP3Title);
+            safeSetText('svg-p3-step1', t.svgP3Step1);
+            safeSetText('svg-p3-step1Sub', t.svgP3Step1Sub);
+            safeSetText('svg-p3-step2', t.svgP3Step2);
+            safeSetText('svg-p3-bottomText', t.svgP3BottomText);
+
+            safeSetText('t-tipTitle', t.tipTitle);
             safeSetText('t-tip1', t.tip1);
             safeSetHTML('t-tip1Desc', t.tip1Desc);
             safeSetText('t-tip2', t.tip2);
             safeSetHTML('t-tip2Desc', t.tip2Desc);
+            safeSetText('t-tip3', t.tip3);
+            safeSetHTML('t-tip3Desc', t.tip3Desc);
 
-            safeSetHTML('t-aboutTitle', `<span>📖</span> ` + (t.aboutTitle.replace(/^[^\s]+ /, '') || t.aboutTitle));
+            safeSetText('t-aboutTitle', t.aboutTitle);
             safeSetText('t-aboutDesc1', t.aboutDesc1);
-            safeSetText('t-aboutDesc1Text', t.aboutDesc1Text);
+            safeSetHTML('t-aboutDesc1Text', t.aboutDesc1Text);
             safeSetText('t-aboutDesc2', t.aboutDesc2);
             safeSetHTML('t-aboutDesc2Text', t.aboutDesc2Text);
             
-            safeSetHTML('t-challengeTitle', `<span>🏆</span> ` + (t.challengeTitle.replace(/^[^\s]+ /, '') || t.challengeTitle));
+            safeSetText('t-challengeTitle', t.challengeTitle);
             safeSetHTML('t-challengeText', t.challengeText);
             
             safeSetText('t-footer', t.footer);
+
+            render();
         }
     </script>
 </body>
